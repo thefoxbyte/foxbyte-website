@@ -435,12 +435,12 @@ export const companyPage: PageContent = {
   crumb: "About",
   meta: {
     title: "About FoxByte: data security and simple data access for an AI world",
-    description: "FoxByte is an information services and technology company focused on data security and advancement. We make data easy for people to use and hard to misuse, even now that AI reads and changes it.",
+    description: "FoxByte is an information services and technology company focused on data security and advancement. We let teams put AI to work on their real data, with access per person and per agent, every change on the record, and a human approving what reaches production.",
   },
   hero: {
     eyebrow: "About FoxByte",
-    title: "Data that is easy to use and hard to misuse",
-    lede: "FoxByte is an information services and technology company focused on data security and advancement. We make data easy for people to use and hard to misuse, even now that AI reads and changes it faster than anyone can watch.",
+    title: "Put AI to work on your data. Keep every bit of control.",
+    lede: "FoxByte is an information services and technology company focused on data security and advancement. We let teams put AI to work on their real data: access granted per person and per agent, every change on the record, and nothing reaching production until a human says yes.",
     ctas: [{ label: "Contact us", href: "/contact", primary: true }, { label: "Our first product", href: "/product" }],
     visual: "secure",
   },
