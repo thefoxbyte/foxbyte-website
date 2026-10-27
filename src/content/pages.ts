@@ -435,12 +435,12 @@ export const companyPage: PageContent = {
   crumb: "About",
   meta: {
     title: "About FoxByte: data security and simple data access for an AI world",
-    description: "FoxByte is an information services and technology company focused on data security and advancement. We keep real data protected in an AI world: AI works only on isolated copies, every change is recorded, and a person approves what reaches live data.",
+    description: "FoxByte is an information services and technology company focused on data security and advancement. We keep real data protected in an AI world: AI works only on isolated copies, every change is recorded, and nothing from AI reaches live data until human approval.",
   },
   hero: {
     eyebrow: "About FoxByte",
     title: "AI moves fast. Your real data stays protected.",
-    lede: "FoxByte is an information services and technology company focused on data security and advancement. As AI and automation act on data faster than anyone can review, we keep the real thing out of harm’s way: AI works only on isolated copies, every change is recorded and provable, and nothing from AI reaches your live data until a person approves it.",
+    lede: "FoxByte is an information services and technology company focused on data security and advancement. As AI and automation act on data faster than anyone can review, we keep the real thing out of harm’s way: AI works only on isolated copies, every change is recorded and provable, and nothing from AI reaches your live data until human approval.",
     ctas: [{ label: "Contact us", href: "/contact", primary: true }, { label: "Our first product", href: "/product" }],
     visual: "secure",
   },
@@ -465,7 +465,7 @@ export const companyPage: PageContent = {
         { title: "Data security", body: "A tamper-evident record of who changed what, access by person and by agent rather than shared passwords, and guardrails that stop destructive changes before they land.", icon: "shield" },
         { title: "Simple data access", body: "A complete copy of a database in seconds for whoever needs one, one connection string per copy, and data brought over from the systems you already run.", icon: "branch" },
         { title: "Data advancement", body: "Moving data forward without losing it: migrations rehearsed on real data, a live feed of every change, pipelines that reshape it, and a way back from any mistake.", icon: "pulse" },
-        { title: "Ready for AI", body: "AI gets its own isolated copy to work on, never the original. Every change it makes is recorded, and none of it reaches your live data until a person approves it.", icon: "db" },
+        { title: "Ready for AI", body: "AI gets its own isolated copy to work on, never the original. Every change it makes is recorded, and none of it reaches your live data until human approval.", icon: "db" },
       ],
     },
     {
