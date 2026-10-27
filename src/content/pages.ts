@@ -15,7 +15,7 @@ export const aiAgentsPage: PageContent = {
   hero: {
     eyebrow: "AI agents",
     title: "Give every agent its own database. Keep main untouched.",
-    lede: "Each agent gets an isolated copy of your database in seconds, runs real SQL against real data, and leaves behind a record of everything it changed. When you like what it built, you approve it.",
+    lede: "Each agent gets an isolated copy of your database in seconds, runs real SQL against that copy, never the original, and leaves behind a record of everything it changed. When you like what it built, you approve it.",
     ctas: [install, { label: "MCP setup guide", href: `${repo}/blob/main/docs/mcp.md` }],
     visual: "agentCode",
   },
@@ -435,12 +435,12 @@ export const companyPage: PageContent = {
   crumb: "About",
   meta: {
     title: "About FoxByte: data security and simple data access for an AI world",
-    description: "FoxByte is an information services and technology company focused on data security and advancement. We let teams put AI to work on their real data, with access per person and per agent, every change on the record, and a human approving what reaches production.",
+    description: "FoxByte is an information services and technology company focused on data security and advancement. We keep real data protected in an AI world: AI works only on isolated copies, every change is recorded, and a person approves what reaches live data.",
   },
   hero: {
     eyebrow: "About FoxByte",
-    title: "Put AI to work on your data. Keep every bit of control.",
-    lede: "FoxByte is an information services and technology company focused on data security and advancement. We let teams put AI to work on their real data: access granted per person and per agent, every change on the record, and nothing reaching production until a human says yes.",
+    title: "AI moves fast. Your real data stays protected.",
+    lede: "FoxByte is an information services and technology company focused on data security and advancement. As AI and automation act on data faster than anyone can review, we keep the real thing out of harm’s way: AI works only on isolated copies, every change is recorded and provable, and nothing from AI reaches your live data until a person approves it.",
     ctas: [{ label: "Contact us", href: "/contact", primary: true }, { label: "Our first product", href: "/product" }],
     visual: "secure",
   },
@@ -465,7 +465,7 @@ export const companyPage: PageContent = {
         { title: "Data security", body: "A tamper-evident record of who changed what, access by person and by agent rather than shared passwords, and guardrails that stop destructive changes before they land.", icon: "shield" },
         { title: "Simple data access", body: "A complete copy of a database in seconds for whoever needs one, one connection string per copy, and data brought over from the systems you already run.", icon: "branch" },
         { title: "Data advancement", body: "Moving data forward without losing it: migrations rehearsed on real data, a live feed of every change, pipelines that reshape it, and a way back from any mistake.", icon: "pulse" },
-        { title: "Ready for AI", body: "Room for AI to do real work on real data, on its own copy, with every change recorded and nothing reaching what matters until a person approves it.", icon: "db" },
+        { title: "Ready for AI", body: "AI gets its own isolated copy to work on, never the original. Every change it makes is recorded, and none of it reaches your live data until a person approves it.", icon: "db" },
       ],
     },
     {
@@ -475,7 +475,7 @@ export const companyPage: PageContent = {
       items: [
         { title: "Developers and platform teams", body: "Who want a copy of production for every branch, test and experiment, without a bill per copy or a ticket to get one.", icon: "branch", href: "/use-cases" },
         { title: "Regulated teams", body: "Banks, insurers, health and public-sector teams who must show who changed their data, who approved it, and that the record holds.", icon: "shield", href: "/regulated" },
-        { title: "Teams adopting AI", body: "Who want agents doing useful work on real data while keeping production exactly as their people left it.", icon: "pulse", href: "/ai-agents" },
+        { title: "Teams adopting AI", body: "Who want agents to be useful without ever handing them the original: agents work on copies, and live data stays exactly as their people left it.", icon: "pulse", href: "/ai-agents" },
       ],
     },
     {
