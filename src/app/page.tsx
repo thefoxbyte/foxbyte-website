@@ -16,6 +16,7 @@ const structuredData = {
       "@type": "Organization",
       "@id": `${site.url}/#organization`,
       name: site.name,
+      description: "An information services and technology company focused on data security and advancement: simple access to data, kept secure in an AI world.",
       url: site.url,
       logo: `${site.url}/brand/mark-light.png`,
       sameAs: [site.github, site.x, site.instagram],

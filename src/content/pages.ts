@@ -15,7 +15,7 @@ export const aiAgentsPage: PageContent = {
   hero: {
     eyebrow: "AI agents",
     title: "Give every agent its own database. Keep main untouched.",
-    lede: "Each agent gets an isolated copy of your database in seconds, runs real SQL against real data, and leaves behind a record of everything it changed. When you like what it built, you approve it.",
+    lede: "Each agent gets an isolated copy of your database in seconds, runs real SQL against that copy, never the original, and leaves behind a record of everything it changed. When you like what it built, you approve it.",
     ctas: [install, { label: "MCP setup guide", href: `${repo}/blob/main/docs/mcp.md` }],
     visual: "agentCode",
   },
@@ -430,20 +430,76 @@ export const docsPage: PageContent = {
 
 export const companyPage: PageContent = {
   slug: "company",
-  cta: { title: "Talk to the people who build it.", lede: "Questions about Enterprise, partnerships or the roadmap go straight to the team.", docs: { label: "Contact us", href: "/contact" } },
+  cta: { title: "Talk to the people who build it.", lede: "Questions about data security, Enterprise, partnerships or the roadmap go straight to the team, and we reply within 24 hours.", docs: { label: "Contact us", href: "/contact" } },
   path: "/company",
-  crumb: "Company",
+  crumb: "About",
   meta: {
-    title: "About",
-    description: "FoxByte builds PostgreSQL you run yourself, with every schema change on record, a live feed of every row, and AI kept safely off main.",
+    title: "About FoxByte: data security and simple data access for an AI world",
+    description: "FoxByte is an information services and technology company focused on data security and advancement. We keep real data protected in an AI world: AI works only on isolated copies, every change is recorded, and nothing from AI reaches live data until human approval.",
   },
   hero: {
-    eyebrow: "Company",
-    title: "We build the database you can hand the keys to",
-    lede: "Code now writes to databases faster than anyone can review it. FoxByte exists so the people who own the data can let that happen without losing track of it.",
-    ctas: [{ label: "Contact us", href: "/contact", primary: true }, { label: "GitHub", href: repo }],
+    eyebrow: "About FoxByte",
+    title: "AI moves fast. Your real data stays protected.",
+    lede: "FoxByte is an information services and technology company focused on data security and advancement. As AI and automation act on data faster than anyone can review, we keep the real thing out of harm’s way: AI works only on isolated copies, every change is recorded and provable, and nothing from AI reaches your live data until human approval.",
+    ctas: [{ label: "Contact us", href: "/contact", primary: true }, { label: "Our first product", href: "/product" }],
+    visual: "secure",
   },
   blocks: [
+    {
+      kind: "split",
+      eyebrow: "Why we exist",
+      title: "Access has to get easier while security gets stronger",
+      body: [
+        "Data used to be touched by a few people through a few applications. Now AI agents, automations and integrations read and change it all day, at a speed no reviewer can keep up with.",
+        "Most tools make you choose: lock data down and slow everyone, or open it up and lose track of who did what. We think people deserve both at once: data that is easy to reach for the work in front of them, and a record and a set of guardrails that hold whoever, or whatever, is doing the work.",
+      ],
+      bullets: ["Simple to reach for people and their tools", "Safe from mistakes, misuse and silent change", "On machines and terms you control"],
+      visual: "request",
+    },
+    {
+      kind: "grid",
+      eyebrow: "What we focus on",
+      title: "Four things we work on, every day",
+      columns: 2,
+      items: [
+        { title: "Data security", body: "A tamper-evident record of who changed what, access by person and by agent rather than shared passwords, and guardrails that stop destructive changes before they land.", icon: "shield" },
+        { title: "Simple data access", body: "A complete copy of a database in seconds for whoever needs one, one connection string per copy, and data brought over from the systems you already run.", icon: "branch" },
+        { title: "Data advancement", body: "Moving data forward without losing it: migrations rehearsed on real data, a live feed of every change, pipelines that reshape it, and a way back from any mistake.", icon: "pulse" },
+        { title: "Ready for AI", body: "AI gets its own isolated copy to work on, never the original. Every change it makes is recorded, and none of it reaches your live data until human approval.", icon: "db" },
+      ],
+    },
+    {
+      kind: "grid",
+      eyebrow: "Who we work with",
+      title: "People who are answerable for their data",
+      items: [
+        { title: "Developers and platform teams", body: "Who want a copy of production for every branch, test and experiment, without a bill per copy or a ticket to get one.", icon: "branch", href: "/use-cases" },
+        { title: "Regulated teams", body: "Banks, insurers, health and public-sector teams who must show who changed their data, who approved it, and that the record holds.", icon: "shield", href: "/regulated" },
+        { title: "Teams adopting AI", body: "Who want agents to be useful without ever handing them the original: agents work on copies, and live data stays exactly as their people left it.", icon: "pulse", href: "/ai-agents" },
+      ],
+    },
+    {
+      kind: "split",
+      eyebrow: "What we build",
+      title: "Our first product: the FoxByte database",
+      body: [
+        "FoxByte is PostgreSQL that runs on your own machines, built around our focus: a Blackbox that records every schema change and proves the record was not edited, guardrails that refuse destructive commands, instant copies for people and agents, a live feed of every row, and backups you can restore to the second.",
+        "It is where we started, because a database is where security and simple access matter most. What we learn there shapes everything we build next.",
+      ],
+      bullets: ["Open source core, AGPL-3.0", "Runs on macOS, Linux and Windows", "Standard is free; Enterprise adds scale"],
+      visual: "record",
+      reverse: true,
+    },
+    {
+      kind: "steps",
+      eyebrow: "How we work with you",
+      title: "Straight to the people who build it",
+      items: [
+        { title: "Start free", body: "Install FoxByte in a few minutes and use the Standard edition for as long as you like. The safety features are in it." },
+        { title: "Talk to the team", body: "Questions about your data, Enterprise or a partnership reach the people who write the code, and we reply within 24 hours." },
+        { title: "Grow with Enterprise", body: "Licences and support for FoxByte on your own hardware, switched on in place, without moving your data." },
+      ],
+    },
     {
       kind: "grid",
       eyebrow: "Commitments",
@@ -460,15 +516,15 @@ export const companyPage: PageContent = {
       title: "Principles in the code",
       columns: 3,
       items: [
-        { title: "Postgres stays Postgres", body: "The storage engine and the planner are stock PostgreSQL. Branching, backups and time travel run beside the commit path, and every guardrail’s cost is measured and published." },
-        { title: "Candour over claims", body: "We publish what FoxByte is not, and the benchmarks behind every limit we ship." },
-        { title: "Your machines, your data", body: "FoxByte runs where you run it, with no telemetry. Your data never leaves your machines unless you send it somewhere." },
+        { title: "Your machines, your data", body: "What we build runs where you run it, with no telemetry. Your data never leaves your machines unless you send it somewhere." },
+        { title: "Candour over claims", body: "We publish what our software is not, the limits of what it records, and the benchmarks behind every limit we ship." },
+        { title: "Security you can check", body: "Records you can verify yourself with free, open tools, rather than a promise you have to take on trust." },
       ],
     },
   ],
   related: [
     { label: "Why FoxByte", href: "/why-foxbyte" },
-    { label: "Blog", href: "/blog" },
+    { label: "Security", href: "/security" },
     { label: "Contact", href: "/contact" },
   ],
 };
