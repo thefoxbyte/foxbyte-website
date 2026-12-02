@@ -45,15 +45,18 @@ export const legalDocs: LegalDoc[] = [
   {
     slug: "privacy",
     title: "Website privacy",
-    description: "What this website stores in your browser and what it sends anywhere: very little, and nothing for tracking.",
-    updated: "2026-10-26",
+    description: "What this website stores in your browser and what it sends anywhere: page views to Google Analytics, and a few preferences that stay on your device.",
+    updated: "2026-12-02",
     sections: [
       {
         paragraphs: ["This page covers the FoxByte website only. FoxByte the database runs on your own machines and does not send your data to us; how it protects your data is on the data privacy page at /privacy."],
       },
       {
-        heading: "No tracking",
-        paragraphs: ["The website has no analytics, no advertising and no tracking cookies. Its fonts and images are served from this site, not from third parties."],
+        heading: "Analytics",
+        paragraphs: [
+          "The website counts page views with Google Analytics 4. One tag loads with each page and sends the page you view to Google, including when you move to another page without a full reload. Google sets a cookie in your browser, named _ga, so it can tell a return visit from a new one.",
+          "There is no advertising. Fonts and images are served from this site.",
+        ],
       },
       {
         heading: "Stored in your browser",

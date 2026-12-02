@@ -26,6 +26,7 @@ Open http://localhost:3000.
 | Variable | Used for | Default |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph, structured data | `http://localhost:3000` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 measurement ID for page views on every page | `G-H04LTBMWKY` |
 | `CONTACT_WEBHOOK_URL` | Where `/api/contact` forwards contact-form messages as JSON (Slack, Zapier, a CRM) | not set: the form says it is not connected and points to GitHub Discussions |
 
 ## Layout

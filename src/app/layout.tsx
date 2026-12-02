@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import localFont from "next/font/local";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { site } from "@/content/site";
+import { GA_MEASUREMENT_ID, gaInitScript } from "@/lib/analytics";
 import { themeScript } from "@/lib/theme-script";
 import { Providers } from "@/components/layout/Providers";
 import { Intro } from "@/components/layout/Intro";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { LazyFoxBot } from "@/components/foxbot/LazyFoxBot";
+import { PageView } from "@/components/analytics/PageView";
 
 const display = localFont({
   src: [
@@ -84,6 +86,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" suppressHydrationWarning className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} />
+        <script id="ga4" dangerouslySetInnerHTML={{ __html: gaInitScript }} />
       </head>
       <body>
         <a href="#main" className="skip">
@@ -95,6 +99,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Footer />
           <LazyFoxBot />
+          <Suspense fallback={null}>
+            <PageView />
+          </Suspense>
         </Providers>
       </body>
     </html>
