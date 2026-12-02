@@ -634,7 +634,7 @@ export const dataPrivacyPage: PageContent = {
         { q: "Does FoxByte work without the internet?", a: "Yes, once installed. Installing and updating need GitHub, but the database, branches, the Blackbox and the console all run offline. The update check gives up quietly and the console falls back to system fonts." },
         { q: "Where are accounts and keys kept?", a: "In a small accounts database on the machine that runs FoxByte. Passwords are bcrypt hashes, keys and session tokens are SHA-256 hashes, and none of it leaves the machine." },
         { q: "Does FoxByte make me compliant with GDPR or India’s DPDP Act?", a: "Not by itself. It helps: data stays where you put it, access is per person, and the Blackbox and security log give you evidence of who changed what. Whether that meets your obligations is a question for your counsel." },
-        { q: "What does this website collect?", a: "Almost nothing: no analytics, no tracking cookies and no third-party scripts. The website privacy page lists the few preferences it keeps in your browser." },
+        { q: "What does this website collect?", a: "Page views go to Google Analytics 4, which sets a cookie so it can tell return visits apart. There is no advertising. The website privacy page lists that tag and the few preferences kept in your browser." },
       ],
     },
   ],
