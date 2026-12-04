@@ -91,6 +91,7 @@ export const editions = {
     "Imports from Postgres, MySQL, MariaDB and MongoDB",
     "Guardrails for people and agents",
     "Web console, MCP server and SDKs",
+    byRelease("Passkeys, an audit log and a hardening report · next release", "Passkeys, an audit log and a hardening report"),
   ],
   enterprise: [
     "Realtime change feed, on your servers",
@@ -99,6 +100,7 @@ export const editions = {
     "Your own policy rules and impact analysis",
     "Change requests from a branch to main",
     "Compliance export bundle",
+    byRelease("Masking, a vault and single sign-on · next release", "Masking, a vault and single sign-on"),
   ],
 } as const;
 
