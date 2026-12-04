@@ -1,4 +1,5 @@
 import type { PageContent } from "./types";
+import { protectPages } from "./protect";
 import { byRelease } from "./release";
 
 const install = { label: "Install FoxByte", href: "/download", primary: true };
@@ -23,7 +24,7 @@ export const productOverview: PageContent = {
     {
       kind: "grid",
       eyebrow: "Capabilities",
-      title: "Six things, one page each",
+      title: "Nine things, one page each",
       lede: "Every capability maps to one job: branch, record, stream or protect.",
       items: [
         { title: "Branching", body: "A full, isolated copy of the whole database in seconds, for every developer, test or agent.", icon: "branch", href: "/product/branching" },
@@ -32,6 +33,9 @@ export const productOverview: PageContent = {
         { title: "Guardrails", body: "Destructive commands blocked, deletes without a WHERE refused.", icon: "shield", href: "/product/guardrails" },
         { title: "Time travel & HA", body: "Restore to any second in the archived window, keep backups off the machine, fail over in one command.", icon: "rewind", href: "/product/time-travel" },
         { title: "Web console", body: "Dashboard, SQL editor, table browser and the Blackbox, served by the engine itself.", icon: "db", href: "/product/console" },
+        { title: "Personal data", body: "Find it, mask it for those who don’t need it, and keep Aadhaar numbers in a vault.", icon: "box", tag: byRelease("Next release", "Enterprise"), href: "/product/personal-data" },
+        { title: "Sign-in and access", body: "Passkeys for everyone, your company’s own sign-in, and reviews of who can reach what.", icon: "shield", tag: byRelease("Next release", undefined), href: "/product/access" },
+        { title: "Audit and hardening", body: "Who touched which table, and a report on how well Postgres is secured.", icon: "pulse", tag: byRelease("Next release", undefined), href: "/product/audit" },
       ],
     },
     {
@@ -478,6 +482,7 @@ export const productPages: PageContent[] = [
       { label: "Download", href: "/download" },
     ],
   },
+  ...protectPages,
 ];
 
 export function productBySlug(slug: string) {
