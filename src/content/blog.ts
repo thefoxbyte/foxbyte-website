@@ -20,8 +20,8 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "what-the-blackbox-proves",
-    title: "What the Blackbox proves to an auditor, and what it does not",
-    description: "An auditor asks who changed the database, who approved it, and how you know the answers were not edited. What FoxByte’s Blackbox answers today, the commands that show it, and where it stops.",
+    title: "What the Blackbox proves to an auditor",
+    description: "Who changed the database, who approved it, and how you know the answers were not edited: what FoxByte’s Blackbox answers, and where it stops.",
     date: "2026-10-26",
     readingMinutes: 6,
     tags: ["Blackbox", "Regulated teams"],
@@ -55,7 +55,7 @@ export const posts: Post[] = [
       {
         heading: "Who approved it",
         paragraphs: [
-          "Schema changes can reach main through a change request: prepared on a branch, reviewed statement by statement, and applied in one transaction by someone allowed to manage main. An agent can ask and never approve. The request keeps who asked, who approved and what was applied, and the Blackbox keeps each statement attributed to whoever wrote it.",
+          "In Enterprise, schema changes can reach main through a change request: prepared on a branch, reviewed statement by statement, and applied in one transaction by someone allowed to manage main. An agent can ask and never approve. The request keeps who asked, who approved and what was applied, and the Blackbox keeps each statement attributed to whoever wrote it.",
           "One limit to state to your auditor today: FoxByte stops an agent approving its own request, but not a person. Someone who can manage main can ask and approve the same change, and the record shows they did both. Put the two-person rule in your process until the product enforces it.",
         ],
       },
@@ -77,7 +77,7 @@ export const posts: Post[] = [
             ["Who changed the schema, and when?", "The Blackbox’s entries", "fox blackbox"],
             ["Was the record edited?", "The hash chain", "fox blackbox verify"],
             ["Was it rewritten wholesale?", "Signed anchors outside the database", "fox blackbox integrity, fox-verify"],
-            ["Who approved the production change?", "The change request", "fox request show"],
+            ["Who approved the production change?", "The change request (Enterprise)", "fox request show"],
             ["Who signed in or became an admin?", "The security log, chained and anchored the same way", "fox audit verify"],
             ["Can we have all of it?", "Every entry as JSON lines (Enterprise)", "fox blackbox export"],
           ],
@@ -88,15 +88,15 @@ export const posts: Post[] = [
   },
   {
     slug: "maker-checker-schema-changes",
-    title: "Maker-checker for schema changes: one asks, another approves",
-    description: "Separation of duties for database changes: prepare a change on a full-size branch, review the exact statements, and apply them to main in one transaction. How FoxByte’s change requests work, and their one limit today.",
+    title: "Maker-checker for schema changes",
+    description: "Separation of duties for database changes: prepare a change on a full-size branch, review the exact statements, and apply them to main in one transaction.",
     date: "2026-10-26",
     readingMinutes: 5,
     tags: ["Change requests", "Regulated teams"],
     sections: [
       {
         paragraphs: [
-          "Banks call it maker-checker; everyone else calls it review. The person or agent who prepares a change to production is not the one who puts it there, and both steps leave a record. FoxByte’s change requests are that control for schema changes.",
+          "Banks call it maker-checker; everyone else calls it review. The person or agent who prepares a change to production is not the one who puts it there, and both steps leave a record. FoxByte’s change requests, in Enterprise, are that control for schema changes.",
         ],
       },
       {
@@ -134,15 +134,15 @@ export const posts: Post[] = [
           "The request: who asked, who approved or rejected, the note, and the statements, in order.",
           "On main, the Blackbox records each applied statement, still attributed to whoever wrote it on the branch.",
           "Those Blackbox entries are hash-chained like every other, and anchored in Enterprise.",
-          "Change requests carry schema only. No data moves between branches.",
+          "Change requests carry schema by default. With --include-data the branch’s data changes go too, and the request tells the approver.",
         ],
       },
     ],
   },
   {
     slug: "agent-row-limit",
-    title: "The agent row limit: why a row counter, and what it costs",
-    description: "We measured two ways to stop an AI agent’s runaway UPDATE or DELETE on a million-row table. One refuses it in 14.5 ms on a small test VM. Here is the data, including what it costs people.",
+    title: "The agent row limit: why a row counter",
+    description: "Two ways to stop an AI agent’s runaway UPDATE or DELETE on a million-row table, measured. One refuses it in 14.5 ms. The data, and what it costs people.",
     date: "2026-10-16",
     readingMinutes: 5,
     tags: ["Guardrails", "Benchmarks"],
@@ -205,7 +205,7 @@ export const posts: Post[] = [
       {
         paragraphs: [
           "Every Blackbox entry is hash-chained to the one before it, so an edited or deleted row breaks the chain. That proves the record was not changed, unless someone with superuser access rewrites the rows and recomputes every hash after them.",
-          "Anchors close that gap. Every few minutes, or every 500 new entries, FoxByte writes a checkpoint of the chain, a Merkle root over a range of rows, to a file outside the database, signed with a key the database cannot read. Rewriting anchored rows makes them stop matching the anchor, however carefully the chain was rebuilt.",
+          "Anchors close that gap. Every ten minutes, or every 500 new entries, FoxByte writes a checkpoint of the chain, a Merkle root over a range of rows, to a file outside the database, signed with a key the database cannot read. Rewriting anchored rows makes them stop matching the anchor, however carefully the chain was rebuilt.",
         ],
       },
       {
@@ -231,7 +231,7 @@ export const posts: Post[] = [
   {
     slug: "why-no-storage-engine",
     title: "Why FoxByte has no storage engine of its own",
-    description: "FoxByte branches, rewinds and backs up PostgreSQL without replacing how Postgres stores data. The reason is one requirement we locked first: transaction speed is never traded.",
+    description: "FoxByte branches, rewinds and backs up PostgreSQL without replacing how Postgres stores data, because transaction speed is never traded.",
     date: "2026-09-21",
     readingMinutes: 4,
     tags: ["Architecture"],

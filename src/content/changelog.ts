@@ -16,7 +16,7 @@ export const releases: Release[] = [
           "Find where a branch holds personal data, in columns, JSON documents and free text. You review each finding from masked samples (fox pii).",
           "A report of where Aadhaar numbers are exposed, in tables and in the logs.",
           "Mask confirmed columns for the accounts you choose, and make branches that open only once their marked columns are masked (fox mask).",
-          "Let one account see real values on one branch, with every read audited.",
+          "Let one account see real values on one branch, with every read in the audit log when it is on.",
           "Embeddings, chunks and summaries are traced to the text they were built from, hidden wherever that text is masked, and erased with it.",
         ],
       },

@@ -59,7 +59,8 @@ export function Hero() {
             {lead.map((w, i) => (
               <span key={`${w}-${i}`}>
                 {word(w, i)}
-                {i === breakAfter ? <br /> : " "}
+                {" "}
+                {i === breakAfter && <br />}
               </span>
             ))}
             <span className={styles.hl}>

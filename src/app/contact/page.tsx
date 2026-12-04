@@ -16,7 +16,7 @@ type Channel = { title: string; body: string; links: { label: string; href: stri
 
 const channels: Channel[] = [
   { title: "Email", body: "Write to us directly. We reply within 24 hours.", links: [{ label: "info@thefoxbyte.com", href: "mailto:info@thefoxbyte.com" }] },
-  { title: "Enterprise", body: "Licences and support for FoxByte on your own hardware. The team that builds FoxByte replies.", links: [{ label: "Ask about Enterprise", href: contactHref("enterprise") }] },
+  { title: "Enterprise", body: "Enterprise licences for FoxByte on your own hardware. The team that builds FoxByte replies.", links: [{ label: "Ask about Enterprise", href: contactHref("enterprise") }] },
   { title: "Bugs", body: "Open a GitHub issue, where others with the same problem can find it. For a bug that involves your own data, send it to us privately instead. Security problems never go in a public issue.", links: [{ label: "Open an issue on GitHub", href: bugIssueHref }, { label: "Report a bug privately", href: contactHref("bug") }] },
   { title: "Security", body: "Report vulnerabilities privately through GitHub, never in public. No GitHub account? Email us with Security report in the subject.", links: [{ label: "Report on GitHub", href: securityAdvisoryHref }, { label: "Email info@thefoxbyte.com", href: securityMailHref }] },
   { title: "Follow FoxByte", body: "Releases and news on X and Instagram, as @getfoxbyte.", links: [{ label: "Follow on X", href: site.x }, { label: "Instagram", href: site.instagram }] },

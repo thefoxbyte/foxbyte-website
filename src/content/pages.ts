@@ -10,12 +10,12 @@ export const aiAgentsPage: PageContent = {
   crumb: "AI agents",
   meta: {
     title: "A Postgres database per AI agent, over MCP or HTTP",
-    description: "Give every AI agent its own disposable copy of your PostgreSQL database through the Model Context Protocol or a simple HTTP API, with its changes recorded and its destructive SQL refused.",
+    description: "Give every AI agent its own copy of your PostgreSQL database over MCP or HTTP, with its changes recorded and its destructive SQL refused.",
   },
   hero: {
     eyebrow: "AI agents",
     title: "Give every agent its own database. Keep main untouched.",
-    lede: "Each agent gets an isolated copy of your database in seconds, runs real SQL against that copy, never the original, and leaves behind a record of everything it changed. When you like what it built, you approve it.",
+    lede: "Each agent gets an isolated copy of your database in seconds and a key that opens only that copy. It runs real SQL there, not on main, and leaves behind a record of everything it changed. When you like what it built, a person approves it.",
     ctas: [install, { label: "MCP setup guide", href: `${repo}/blob/main/docs/mcp.md` }],
     visual: "agentCode",
   },
@@ -28,25 +28,25 @@ export const aiAgentsPage: PageContent = {
         { title: "Copy", body: "create_branch gives the agent a full copy of the database and a key that opens only that copy." },
         { title: "Work", body: "run_sql runs anything Postgres accepts, inside the guardrails." },
         { title: "Review", body: "changes shows exactly what the agent altered, straight from the Blackbox." },
-        { title: "Approve or discard", body: "Turn the work into a change request for a person to approve, or delete_branch and the key goes with it." },
+        { title: "Approve or discard", body: "Turn the work into a change request for a person to approve (Enterprise), or delete_branch and the key goes with it." },
       ],
     },
     {
       kind: "code",
       eyebrow: "Two ways in",
       title: "MCP for agent frameworks, HTTP for everything else",
-      body: "fox mcp speaks the Model Context Protocol on stdio, so any MCP client can drive it through one standard interface. The Agent Branch API hands back a ready connection string over HTTP.",
-      lines: ["$ FOX_API_KEY=key_… fox mcp", "$ fox serve --addr :8088", "$ curl -k -H \"Authorization: Bearer $FOX_KEY\" -X POST https://localhost:8088/agents/alice/branch", "{ \"dsn\": \"postgresql://agent-alice:key_…@localhost:6432/agent-alice\" }"],
-      note: "-k accepts the self-signed certificate a fresh install uses; drop it once you give FoxByte a real certificate. MCP tools: create_branch, run_sql, changes, verify_blackbox, list_branches and delete_branch. DDL an agent runs is attributed to that agent automatically.",
+      body: "fox mcp speaks the Model Context Protocol on stdio, so any MCP client can drive it through one standard interface. The Agent Branch API, which fox start runs on port 8088, hands back a ready connection string over HTTP.",
+      lines: ["$ FOX_API_KEY=key_… fox mcp", "$ curl -k -H \"Authorization: Bearer $FOX_KEY\" -X POST https://localhost:8088/agents/alice/branch", "{ \"dsn\": \"postgresql://agent-alice:key_…@localhost:6432/agent-alice\" }"],
+      note: "-k accepts the self-signed certificate a fresh install uses; drop it once you give FoxByte a real certificate. MCP tools include create_branch, run_sql, changes, impact, policy_check, verify_blackbox, list_branches and delete_branch. DDL an agent runs is attributed to that agent automatically.",
     },
     {
       kind: "grid",
       eyebrow: "Agent keys",
       title: "Keys that know they belong to an agent",
       items: [
-        { title: "One branch only", body: "A key from the Agent Branch API opens its own branch and nothing else. Deleting the branch revokes it.", icon: "branch" },
+        { title: "One branch only", body: "A key from the Agent Branch API or create_branch opens its own branch and nothing else. Deleting the branch revokes it.", icon: "branch" },
         { title: "Recorded as an agent", body: "Everything it does is labelled as an agent’s, and the agent guardrails apply to it.", icon: "box" },
-        { title: "Never an admin", body: "An agent key never holds your admin grant; the console and the control-plane API refuse it.", icon: "shield" },
+        { title: "No console, no admin API", body: "An agent key cannot sign in to the console or the control-plane API. A key made for an account reaches only what that account may, and on main that is read-only unless the account is granted write.", icon: "shield" },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const aiAgentsPage: PageContent = {
       eyebrow: "Guardrails",
       title: "It can experiment. It cannot wreck.",
       body: ["Destructive commands are blocked by policy, and a DELETE or UPDATE without a WHERE is refused. One that reaches past 100 rows of a table is stopped at row 101, before anything is lost."],
-      bullets: ["At most 1,000 rows of a table per hour, per agent.", "Every refusal is recorded in the Blackbox.", "An agent can propose changes to main; only a person can approve them."],
+      bullets: ["At most 1,000 rows of a table per hour, per agent.", "Every refusal is recorded in the Blackbox.", "An agent on a branch can propose changes to main in a change request (Enterprise); only a person can approve them."],
       visual: "refuse",
       reverse: true,
     },
@@ -64,8 +64,9 @@ export const aiAgentsPage: PageContent = {
       items: [
         { q: "Which agent frameworks work?", a: "Any MCP client, or anything that can make an HTTP call and speak the Postgres wire protocol." },
         { q: "Can an agent wipe a table?", a: "Not without a WHERE, and never with TRUNCATE or DROP TABLE unless an admin overrides the policy. Nor can it change more than 100 rows in a statement." },
-        { q: "Does one agent see another agent’s data?", a: "No. Its key opens only its own branch, and other people’s branches answer “not found”." },
-        { q: "Is the agent’s work lost when its branch is deleted?", a: "Its schema changes can be turned into a change request first. Approving it applies the same statements to main, still attributed to the agent." },
+        { q: "Does one agent see another agent’s data?", a: "Not with a branch key: it opens only its own branch, and other people’s branches answer “not found”." },
+        { q: "Can an agent change main?", a: "An agent on a branch key cannot. A key made for an account acts for that account, inside the agent guardrails: on main it reads, and writes only if the account may. On a new install only admins and accounts an admin grants write may change main." },
+        { q: "Is the agent’s work lost when its branch is deleted?", a: "Its changes can be turned into a change request first (Enterprise). Approving it applies the same statements to main, still attributed to the agent." },
       ],
     },
   ],
@@ -74,7 +75,7 @@ export const aiAgentsPage: PageContent = {
     { label: "Blackbox", href: "/product/blackbox" },
     { label: "Branching", href: "/product/branching" },
   ],
-  cta: { title: "Hand your agent its first database.", lede: "Install FoxByte, make an agent key, and point your MCP client at fox mcp." },
+  cta: { title: "Hand your agent its first database.", lede: "Install FoxByte, point your MCP client at fox mcp, and let create_branch hand the agent its own copy." },
 };
 
 export const useCasesPage: PageContent = {
@@ -84,7 +85,7 @@ export const useCasesPage: PageContent = {
   crumb: "Use cases",
   meta: {
     title: "Use cases",
-    description: "How teams use FoxByte: a database per pull request, rehearsing migrations on real data, proving what changed, a maker-checker flow for schema changes, undoing mistakes and migrating from MySQL or MongoDB.",
+    description: "How teams use FoxByte: a database per pull request, migrations rehearsed on a full copy, proof of what changed, undoing mistakes and moving from MySQL.",
   },
   hero: {
     eyebrow: "Use cases",
@@ -106,8 +107,8 @@ export const useCasesPage: PageContent = {
       kind: "split",
       id: "migrations",
       eyebrow: "Migrations",
-      title: "Rehearse the migration on real data",
-      body: ["Run it on a branch at full size, read exactly what it changed in the Blackbox, then bring it to main with a change request someone approves."],
+      title: "Rehearse the migration on a full copy",
+      body: ["Run it on a branch at full size, read exactly what it changed in the Blackbox, then bring it to main with a change request someone approves (Enterprise), or run it on main yourself once you trust it."],
       visual: "request",
       reverse: true,
     },
@@ -116,7 +117,7 @@ export const useCasesPage: PageContent = {
       id: "audit",
       eyebrow: "Audit and compliance",
       title: "Prove what changed, and who changed it",
-      body: ["Every schema change is hash-chained and attributed to a login. Signed anchors in an Object Lock bucket prove the recorded history was not rewritten, even by a superuser, and the security log covers who came in through the door."],
+      body: ["Every schema change is hash-chained and attributed to a login. In Enterprise, signed anchors in an Object Lock bucket prove the recorded history was not rewritten, even by a superuser, and the security log covers who came in through the door."],
       bullets: ["fox blackbox verify and fox audit verify", "An independent verifier, fox-verify, free in every edition", "A compliance export bundle in Enterprise"],
       visual: "record",
     },
@@ -125,7 +126,7 @@ export const useCasesPage: PageContent = {
       id: "maker-checker",
       eyebrow: "Regulated teams",
       title: "A schema change with four eyes on it",
-      body: ["An engineer or an agent prepares the change on a branch and asks for it to go to main. Someone else reviews the exact statements and approves them, and they are applied in one transaction. The Blackbox records who wrote each statement, the request records who approved it, and the anchors prove neither record was edited."],
+      body: ["With change requests in Enterprise, an engineer or an agent prepares the change on a branch and asks for it to go to main. Someone else reviews the exact statements and approves them, and they are applied in one transaction. The Blackbox records who wrote each statement, the request records who approved it, and the anchors prove neither record was edited."],
       bullets: ["fox branch request, fox request show, fox request approve", "An agent can ask, never approve", "Evidence an auditor can verify with fox-verify"],
       visual: "request",
       reverse: true,
@@ -162,11 +163,11 @@ export const pricingPage: PageContent = {
   crumb: "Pricing",
   meta: {
     title: "Pricing and editions",
-    description: "Branching, backups, the Blackbox, guardrails, passkeys and the audit log are free and open source. Enterprise adds Realtime, masking, the vault, single sign-on, signed anchors, change requests and ETL pipelines.",
+    description: "Branching, backups, the Blackbox, guardrails and passkeys are free and open source. Enterprise adds Realtime, masking, SSO, change requests and more.",
   },
   hero: {
     eyebrow: "Pricing",
-    title: "Safety is free. Scale is Enterprise.",
+    title: "Safety is free. Governance is Enterprise.",
     lede: "Two editions built from one codebase. The command is fox either way, and moving between them never touches your data.",
     ctas: [install, { label: "Talk to us", href: "/contact?topic=enterprise#contact-form" }],
   },
@@ -247,7 +248,7 @@ export const securityPage: PageContent = {
   path: "/security",
   crumb: "Security",
   meta: {
-    title: "Security: secure defaults, signed releases and tamper-evident logs",
+    title: "Security: secure defaults and signed releases",
     description: "Loopback by default, TLS with no silent fallback, a Postgres role per person, sign-in throttling, Ed25519-signed releases with an SBOM, and an anchored security log.",
   },
   hero: {
@@ -288,7 +289,7 @@ export const securityPage: PageContent = {
       kind: "code",
       eyebrow: "Supply chain",
       title: "Verify what you install",
-      body: "Every release’s SHA256SUMS is signed with the FoxByte release key. The installer checks that signature wherever OpenSSL 3 is available; macOS ships LibreSSL, which cannot, so there it checks every file against SHA256SUMS and warns. Set FOX_REQUIRE_SIGNATURE=1 to refuse instead. fox update checks the signature on every update and never installs a release that fails. Each file has a GitHub build attestation, and each release an SPDX SBOM.",
+      body: "Every release’s SHA256SUMS is signed with the FoxByte release key. The Linux installer checks that signature wherever OpenSSL 3 is available. The macOS and Windows installers cannot check it yet: macOS ships LibreSSL rather than OpenSSL 3, and Windows PowerShell cannot check the key type. They check every file against SHA256SUMS and warn; on macOS, FOX_REQUIRE_SIGNATURE=1 refuses instead. fox update checks the signature on every update and never installs a release that fails. Each file has a GitHub build attestation, and each release an SPDX SBOM.",
       lines: [`$ ${site.install.replace(/\| sh$/, "| FOX_REQUIRE_SIGNATURE=1 sh")}`, "$ gh attestation verify fox-darwin-arm64 --repo thefoxbyte/foxbyte", "$ gh attestation verify oci://ghcr.io/thefoxbyte/postgres-walg:18 --repo thefoxbyte/foxbyte"],
     },
     {
@@ -353,12 +354,12 @@ export const whyPage: PageContent = {
   crumb: "Why FoxByte",
   meta: {
     title: "Why FoxByte",
-    description: "Others branch Postgres too. FoxByte adds what happens after the branch exists: attribution, a tamper-evident record, a live feed and a policy gate, on your own servers.",
+    description: "Others branch Postgres too. FoxByte adds what happens after the branch exists: attribution, a tamper-evident record, a live feed and a policy gate.",
   },
   hero: {
     eyebrow: "Why FoxByte",
     title: "We did not invent branching Postgres",
-    lede: "The copy-on-write-clone-as-a-database idea is Database Lab’s, and other Postgres platforms branch in some form too. What is ours is what happens after the branch exists.",
+    lede: "Copy-on-write clones of Postgres are not new, and other platforms branch in some form too. What is ours is what happens after the branch exists.",
     ctas: [install],
   },
   blocks: [
@@ -428,7 +429,7 @@ export const docsPage: PageContent = {
       title: "Start here",
       items: [
         { title: "Install and quickstart", body: "macOS, Linux and Windows, and your first branch.", icon: "import", href: "/docs/quickstart" },
-        { title: "Connect your app", body: "One connection string for every driver and ORM.", icon: "db", href: `${repo}#connect-your-app` },
+        { title: "Connect your app", body: "One connection string for every driver and ORM.", icon: "db", href: `${repo}#branch-a-database-in-seconds` },
         { title: "MCP and agents", body: "Point an MCP client at fox mcp, and the full tool reference.", icon: "branch", href: `${repo}/blob/main/docs/mcp.md` },
         { title: "Blackbox anchors", body: "The anchor file format, and how to verify a ledger independently.", icon: "box", href: `${repo}/blob/main/docs/ledger-anchor-format.md` },
         { title: "Policy errors", body: "What each refusal means and how to resolve it.", icon: "shield", href: `${repo}/blob/main/docs/policy-errors.md` },
@@ -461,13 +462,13 @@ export const companyPage: PageContent = {
   path: "/company",
   crumb: "About",
   meta: {
-    title: "About FoxByte: data security and simple data access for an AI world",
-    description: "FoxByte is an information services and technology company focused on data security and advancement. We keep real data protected in an AI world: AI works only on isolated copies, every change is recorded, and nothing from AI reaches live data until human approval.",
+    title: "About FoxByte: data security for an AI world",
+    description: "FoxByte keeps real data protected in an AI world: AI gets isolated copies to work on, every change is recorded, and only people you allow change live data.",
   },
   hero: {
     eyebrow: "About FoxByte",
     title: "AI moves fast. Your real data stays protected.",
-    lede: "FoxByte is an information services and technology company focused on data security and advancement. As AI and automation act on data faster than anyone can review, we keep the real thing out of harm’s way: AI works only on isolated copies, every change is recorded and provable, and nothing from AI reaches your live data until human approval.",
+    lede: "FoxByte is an information services and technology company focused on data security and advancement. As AI and automation act on data faster than anyone can review, we keep the real thing out of harm’s way: AI gets its own isolated copy to work on, every change is recorded and provable, and only the people you allow can change your live data.",
     ctas: [{ label: "Contact us", href: "/contact", primary: true }, { label: "Our first product", href: "/product" }],
     visual: "secure",
   },
@@ -491,8 +492,8 @@ export const companyPage: PageContent = {
       items: [
         { title: "Data security", body: "A tamper-evident record of who changed what, access by person and by agent rather than shared passwords, and guardrails that stop destructive changes before they land.", icon: "shield" },
         { title: "Simple data access", body: "A complete copy of a database in seconds for whoever needs one, one connection string per copy, and data brought over from the systems you already run.", icon: "branch" },
-        { title: "Data advancement", body: "Moving data forward without losing it: migrations rehearsed on real data, a live feed of every change, pipelines that reshape it, and a way back from any mistake.", icon: "pulse" },
-        { title: "Ready for AI", body: "AI gets its own isolated copy to work on, never the original. Every change it makes is recorded, and none of it reaches your live data until human approval.", icon: "db" },
+        { title: "Data advancement", body: "Moving data forward without losing it: migrations rehearsed on a full copy, a live feed of every change, pipelines that reshape it, and a way back from any mistake.", icon: "pulse" },
+        { title: "Ready for AI", body: "An agent gets its own isolated copy to work on, with a key that opens nothing else. Every change it makes is recorded, and its work reaches your live data only when a person approves it.", icon: "db" },
       ],
     },
     {
@@ -502,7 +503,7 @@ export const companyPage: PageContent = {
       items: [
         { title: "Developers and platform teams", body: "Who want a copy of production for every branch, test and experiment, without a bill per copy or a ticket to get one.", icon: "branch", href: "/use-cases" },
         { title: "Regulated teams", body: "Banks, insurers, health and public-sector teams who must show who changed their data, who approved it, and that the record holds.", icon: "shield", href: "/regulated" },
-        { title: "Teams adopting AI", body: "Who want agents to be useful without ever handing them the original: agents work on copies, and live data stays exactly as their people left it.", icon: "pulse", href: "/ai-agents" },
+        { title: "Teams adopting AI", body: "Who want agents to be useful without ever handing them the original: agents work on their own copies, and live data changes only when a person says so.", icon: "pulse", href: "/ai-agents" },
       ],
     },
     {
@@ -513,7 +514,7 @@ export const companyPage: PageContent = {
         "FoxByte is PostgreSQL that runs on your own machines, built around our focus: a Blackbox that records every schema change and proves the record was not edited, guardrails that refuse destructive commands, instant copies for people and agents, a live feed of every row, and backups you can restore to the second.",
         "It is where we started, because a database is where security and simple access matter most. What we learn there shapes everything we build next.",
       ],
-      bullets: ["Open source core, AGPL-3.0", "Runs on macOS, Linux and Windows", "Standard is free; Enterprise adds scale"],
+      bullets: ["Open source core, AGPL-3.0", "Runs on macOS, Linux and Windows", "Standard is free; Enterprise adds governance"],
       visual: "record",
       reverse: true,
     },
@@ -524,7 +525,7 @@ export const companyPage: PageContent = {
       items: [
         { title: "Start free", body: "Install FoxByte in a few minutes and use the Standard edition for as long as you like. The safety features are in it." },
         { title: "Talk to the team", body: "Questions about your data, Enterprise or a partnership reach the people who write the code, and we reply within 24 hours." },
-        { title: "Grow with Enterprise", body: "Licences and support for FoxByte on your own hardware, switched on in place, without moving your data." },
+        { title: "Grow with Enterprise", body: "An Enterprise licence for FoxByte on your own hardware, switched on in place, without moving your data." },
       ],
     },
     {
@@ -562,7 +563,7 @@ export const dataPrivacyPage: PageContent = {
   crumb: "Data privacy",
   meta: {
     title: "Data privacy and security",
-    description: "Where your data lives with FoxByte, every connection it makes to the outside, how passwords, keys and traffic are protected, who can see what, and how to remove data.",
+    description: "Where your data lives with FoxByte, every connection it makes to the outside, how keys and traffic are protected, and who can see what.",
   },
   hero: {
     eyebrow: "Data privacy",
@@ -591,7 +592,7 @@ export const dataPrivacyPage: PageContent = {
       lede: "None of these sends your data to us. Once installed, FoxByte runs without an internet connection: the update check gives up quietly and the console brings its own fonts.",
       items: [
         "An update check. fox start asks GitHub whether a newer release exists, and fox check reports your version. It sends nothing about your data. FOX_NO_UPDATE_CHECK=1 turns it off.",
-        "Downloads you ask for. Installing, fox update and fox upgrade fetch signed releases from GitHub and engine images from GitHub’s container registry.",
+        "Downloads you ask for. Installing, fox update and fox upgrade fetch signed releases from GitHub and engine images from GitHub’s container registry. On macOS, setup also installs Lima from Homebrew or GitHub and downloads an Ubuntu image; on macOS and Windows it installs Docker, and on macOS ZFS, from Ubuntu’s package mirrors.",
         "Sign-in with GitHub or Google, only if you configure it. Otherwise accounts are email and password, checked on your machine.",
         "Backups and anchor copies, only to a bucket you set with fox backup target set or fox blackbox anchor-target set.",
         "Single sign-on and the company directory, only if an admin sets them up.",
@@ -620,7 +621,7 @@ export const dataPrivacyPage: PageContent = {
       columns: 2,
       items: [
         { title: "Branches belong to their maker", body: "Everyone can read main; on a new install, only admins and the accounts they grant can change it. A branch made through the console, the API or an agent is its maker’s; other people’s branches are not listed and answer “not found”, through the gateway too." },
-        { title: "Agents see one branch", body: "An agent key opens its own branch and nothing else. It never holds an admin grant, and the console and control-plane API refuse it." },
+        { title: "Agents reach only what they are given", body: "A branch key opens its own branch and nothing else. A key made for an account acts for it inside the agent guardrails, and on main writes only if the account may. Neither can sign in to the console or the control-plane API." },
         { title: "Postgres rules still apply", body: "Row-level security policies and GRANTs work exactly as they do in Postgres, for every client that connects." },
         { title: "Admin power is on the record", body: "Admin grants, sign-ins, failed sign-ins, key changes and refused requests all go into the security log, chained and verifiable." },
         { title: "Personal data can be masked", body: "Enterprise can mask confirmed personal data for the accounts and agents that don’t need it. Admins always see real values.", href: "/product/personal-data" },
@@ -660,7 +661,7 @@ export const dataPrivacyPage: PageContent = {
       title: "What FoxByte does not do for you yet",
       items: [
         "Encryption of the database on disk. Use disk encryption on the machine (FileVault, BitLocker or LUKS). Backups sent to a newly set remote bucket are encrypted before they leave.",
-        "Compliance by itself. FoxByte gives you controls and evidence, but no product makes you compliant with a regulation on its own. Check your obligations with your counsel.",
+        "Your legal obligations. FoxByte gives you controls and evidence, and helps you meet your DPDP Act and GDPR obligations; meeting them is still your process. Check them with your counsel.",
       ],
     },
     {
@@ -670,7 +671,7 @@ export const dataPrivacyPage: PageContent = {
         { q: "Can FoxByte, the company, see my data?", a: "No. FoxByte runs on your machines, sends no telemetry and has no service in the path of your data. We could not see it if we wanted to." },
         { q: "Does FoxByte work without the internet?", a: "Yes, once installed. Installing and updating need GitHub, but the database, branches, the Blackbox and the console all run offline. The update check gives up quietly." },
         { q: "Where are accounts and keys kept?", a: "In a small accounts database on the machine that runs FoxByte. Passwords are bcrypt hashes, keys and session tokens are SHA-256 hashes, and none of it leaves the machine." },
-        { q: "Does FoxByte make me compliant with GDPR or India’s DPDP Act?", a: "Not by itself. It helps: data stays where you put it, access is per person, and the Blackbox and security log give you evidence of who changed what. Whether that meets your obligations is a question for your counsel." },
+        { q: "Does FoxByte cover the GDPR or India’s DPDP Act for me?", a: "Not by itself. It helps you meet your obligations: data stays where you put it, access is per person, and the Blackbox and security log give you evidence of who changed what. Whether that meets your obligations is a question for your counsel." },
         { q: "What does this website collect?", a: "Page views, through Google Analytics 4, and only if you accept its cookies. There is no advertising. The website privacy page covers that and the few preferences kept in your browser." },
       ],
     },
@@ -688,22 +689,22 @@ export const regulatedPage: PageContent = {
   path: "/regulated",
   crumb: "Regulated teams",
   meta: {
-    title: "FoxByte for regulated teams: evidence for every schema change",
-    description: "A maker-checker flow for schema changes, a tamper-evident record of who changed what, and evidence an auditor can verify, on PostgreSQL that runs on your own machines.",
+    title: "Regulated teams: evidence for every schema change",
+    description: "A maker-checker flow for schema changes, a tamper-evident record of who changed what, and evidence an auditor can verify, on your own machines.",
   },
   hero: {
     eyebrow: "Regulated teams",
     title: "Evidence your auditors can check for themselves",
-    lede: "Banks, insurers, health and public-sector teams have to show who changed a database, who approved it, and that the record was not edited afterwards. FoxByte keeps that evidence beside the data, on machines you control. It helps you meet your obligations; it does not make you compliant on its own.",
+    lede: "Banks, insurers, health and public-sector teams have to show who changed a database, who approved it, and that the record was not edited afterwards. FoxByte keeps that evidence beside the data, on machines you control. It helps you meet your obligations; meeting them is still your process.",
     ctas: [{ label: "Talk to us", href: "/contact?topic=enterprise#contact-form", primary: true }, { label: "Security", href: "/security" }],
     visual: "request",
   },
   blocks: [
     {
       kind: "steps",
-      eyebrow: "Maker-checker",
+      eyebrow: "Maker-checker · Enterprise",
       title: "One asks, another approves",
-      lede: "Schema changes reach main through a change request. FoxByte stops an agent approving its own. It does not yet stop a person approving their own request, so require two people in your process: the record shows who did each step.",
+      lede: "With change requests, schema changes reach main through a person’s approval. FoxByte stops an agent approving its own. It does not yet stop a person approving their own request, so require two people in your process: the record shows who did each step.",
       items: [
         { title: "Make", body: "An engineer or an agent prepares the change on a branch, at full size, and asks for it to go to main. Nothing is applied yet." },
         { title: "Check", body: "A reviewer reads the exact statements in the order they ran, each attributed to whoever wrote it." },
@@ -717,8 +718,8 @@ export const regulatedPage: PageContent = {
       head: ["The question", "Where FoxByte keeps the answer"],
       rows: [
         ["Who changed the schema, and when?", "The Blackbox: every change with the login, the time, the branch and the statement. fox blackbox"],
-        ["Was that record edited afterwards?", "The hash chain (fox blackbox verify) and signed anchors kept off the machine, checked by the free fox-verify"],
-        ["Who approved the production change?", "The change request: who asked, who approved, and what was applied. fox request show"],
+        ["Was that record edited afterwards?", "The hash chain (fox blackbox verify), and in Enterprise signed anchors kept off the machine, checked by the free fox-verify"],
+        ["Who approved the production change?", "The change request: who asked, who approved, and what was applied (Enterprise). fox request show"],
         ["Who signed in, made keys or became an admin?", "The security log, chained and anchored the same way. fox audit verify"],
         ["Who wrote to or read this table?", "The audit log, for the tables you mark. fox audit-log show"],
         ["Who can reach what, and who approved it?", "An access review, decided line by line and signed off (Enterprise). fox access campaign"],
@@ -747,7 +748,7 @@ export const regulatedPage: PageContent = {
       title: "What a procurement checklist will find missing",
       items: [
         "The database on disk is not encrypted by FoxByte: use full-disk encryption on the machine. Backups sent to a newly set remote bucket are encrypted before they leave.",
-        "Offline and air-gapped installs are not supported yet: the installer fetches from GitHub and GHCR.",
+        "Offline and air-gapped installs are not supported yet: the installer fetches from GitHub and GHCR, and on macOS and Windows from Ubuntu’s package mirrors.",
         "Imports come from PostgreSQL, MySQL, MariaDB, MongoDB and files, not yet Oracle or SQL Server.",
         "No independent penetration test has been done yet.",
       ],
@@ -756,8 +757,8 @@ export const regulatedPage: PageContent = {
       kind: "faq",
       title: "Questions from regulated teams",
       items: [
-        { q: "Does FoxByte make us compliant?", a: "No product does by itself. FoxByte gives you records and controls that compliance work needs: who changed what, who approved it, and proof the record was not edited." },
-        { q: "Can an AI agent change production?", a: "Not directly. An agent works on its own branch and can ask for its changes to go to main. Only a person who can manage main can approve them." },
+        { q: "Does FoxByte meet our regulatory obligations for us?", a: "No product does by itself. FoxByte helps you meet them with the records and controls the work needs: who changed what, who approved it, and proof the record was not edited." },
+        { q: "Can an AI agent change production?", a: "Not with a branch key: the agent works on its own copy and can ask for its changes to go to main in a change request (Enterprise) that only a person approves. A key made for an account acts for that account inside the agent guardrails, so keep main read-only, as a new install does, for everyone who should not change it." },
         { q: "Can one person ask and approve the same change?", a: "Today, yes, if they can manage main, and the record shows that they did both. Put the two-person rule in your process until the product enforces it." },
         { q: "Can we run it in our own cloud account?", a: "Yes. FoxByte runs on Linux servers or VMs you control, in your data centre or your cloud account, with one primary and an optional hot standby." },
       ],
@@ -776,13 +777,13 @@ export const supportPage: PageContent = {
   path: "/docs/support",
   crumb: "Support and versions",
   meta: {
-    title: "Support and versions: platforms, PostgreSQL, upgrades and limits",
+    title: "Support: platforms, PostgreSQL and upgrades",
     description: "Where FoxByte runs, which PostgreSQL versions it supports, how far along it is, what it does not do yet, and how to upgrade and roll back.",
   },
   hero: {
     eyebrow: "Support",
     title: "What runs where, and what to expect",
-    lede: "The platforms and PostgreSQL versions FoxByte supports, how far along it is, what it does not do yet, and how upgrades and rollbacks work. Everything here is about the current release.",
+    lede: "The platforms and PostgreSQL versions FoxByte supports, how far along it is, what it does not do yet, and how upgrades and rollbacks work. Everything here is about the latest code; the changelog says what each release holds.",
     ctas: [install, { label: "Changelog", href: "/changelog" }],
   },
   blocks: [
@@ -825,11 +826,11 @@ export const supportPage: PageContent = {
       eyebrow: "Known limits",
       title: "What it does not do yet",
       items: [
-        "Offline and air-gapped installs: the installer fetches the CLI from GitHub releases and the engine images from GHCR.",
+        "Offline and air-gapped installs: the installer fetches the CLI from GitHub releases and the engine images from GHCR, and on macOS and Windows setup installs packages from Ubuntu’s mirrors.",
         "Encryption of the database on disk: use full-disk encryption on the machine. Backups sent to a newly set remote bucket are encrypted before they leave.",
         "Projects and quotas: accounts own their branches and share main. Each account can own a limited number of branches, 20 by default, but there are no per-project limits.",
         "Imports from Oracle and SQL Server: imports come from PostgreSQL, MySQL, MariaDB, MongoDB and files.",
-        "On macOS the installer cannot check the release signature, because macOS ships LibreSSL rather than OpenSSL 3; it checks every file against SHA256SUMS and warns, and FOX_REQUIRE_SIGNATURE=1 makes it stop instead.",
+        "On macOS and Windows the installer cannot check the release signature yet: macOS ships LibreSSL rather than OpenSSL 3, and Windows PowerShell cannot check the key type. Both check every file against SHA256SUMS and warn; on macOS, FOX_REQUIRE_SIGNATURE=1 makes it stop instead. fox update checks the signature on every platform.",
         "What the Blackbox records, and what it does not, is set out on the Blackbox page.",
       ],
     },

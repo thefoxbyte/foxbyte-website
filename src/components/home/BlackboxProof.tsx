@@ -6,7 +6,7 @@ import styles from "./BlackboxProof.module.css";
 
 const points = [
   { strong: "Tamper-evident for free.", text: "Every entry is hash-chained to the one before it, and fox blackbox verify checks the whole chain in every edition." },
-  { strong: "Insider-proof in Enterprise.", text: "Signed anchors are written on a schedule and kept where your own admins cannot rewrite them, such as an Object Lock bucket." },
+  { strong: "Checkable from outside in Enterprise.", text: "Signed anchors are written on a schedule and kept where your own admins cannot rewrite them, such as an Object Lock bucket." },
   { strong: "A way back, not only evidence.", text: "Point at any entry and get main as it was just before it, as a new branch. Main is left alone." },
 ];
 

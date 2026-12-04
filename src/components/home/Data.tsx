@@ -129,7 +129,7 @@ export function Data() {
           <Card delay={0}>
             <h3>Migrate from almost anything</h3>
             <p>
-              Point FoxByte at PostgreSQL, MySQL, MariaDB or MongoDB, or hand it a .sql, .csv, .json or .ndjson file. Every import lands in its own branch, so you can check it before anything depends on it. For live systems, keep it in sync and cut over when you’re ready.
+              Point FoxByte at PostgreSQL, MySQL, MariaDB or MongoDB, or hand it a .sql, .csv, .json or .ndjson file. Every import lands in its own branch, so you can check it before anything depends on it. For a live PostgreSQL database, keep it in sync and cut over when you’re ready.
             </p>
             <MigrateViz />
             <Snip lines={["$ fox import --from mysql://…/shop --as shop", "$ fox import --from postgres://… --continuous --as live", "$ fox import-cutover live"]} />
