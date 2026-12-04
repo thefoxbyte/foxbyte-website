@@ -4,6 +4,7 @@ import { site } from "./site";
 
 const repo = "https://github.com/thefoxbyte/foxbyte";
 const install = { label: "Install FoxByte", href: "/download", primary: true };
+const soon = (label: string) => byRelease(`${label} (next release)`, label);
 
 export const aiAgentsPage: PageContent = {
   slug: "ai-agents",
@@ -163,7 +164,10 @@ export const pricingPage: PageContent = {
   crumb: "Pricing",
   meta: {
     title: "Pricing and editions",
-    description: "Branching, backups, the Blackbox and guardrails are free and open source. Enterprise adds Realtime, signed anchors, policy rules, change requests, compliance export and ETL pipelines.",
+    description: byRelease(
+      "Branching, backups, the Blackbox and guardrails are free and open source. Enterprise adds Realtime, signed anchors, policy rules, change requests, compliance export and ETL pipelines, and in the next release masking, the vault and single sign-on.",
+      "Branching, backups, the Blackbox, guardrails, passkeys and the audit log are free and open source. Enterprise adds Realtime, masking, the vault, single sign-on, signed anchors, change requests and ETL pipelines.",
+    ),
   },
   hero: {
     eyebrow: "Pricing",
@@ -186,14 +190,28 @@ export const pricingPage: PageContent = {
         ["Checking anchors: fox blackbox integrity, fox-verify", "Yes", "Yes"],
         ["The security log and its anchors", "Yes", "Yes"],
         ["Reading rules, checking a statement, listing and rejecting requests", "Yes", "Yes"],
+        [soon("Passkeys and authenticator apps"), "Yes", "Yes"],
+        [soon("Audit log of the tables you mark, sent to your SIEM"), "Yes", "Yes"],
+        [soon("Hardening report"), "Yes", "Yes"],
+        [soon("Query history and row tracking"), "Yes", "Yes"],
         ["Realtime row-level change feed", "—", "Yes"],
         ["Writing signed Blackbox anchors on a schedule", "—", "Yes"],
         ["Writing policy rules and impact analysis", "—", "Yes"],
         ["Asking for and applying change requests", "—", "Yes"],
         ["Blackbox export, the compliance bundle", "—", "Yes"],
         ["ETL pipelines (experimental)", "—", "Yes"],
+        [soon("Finding personal data, and the Aadhaar exposure report"), "—", "Yes"],
+        [soon("Masking and masked branches"), "—", "Yes"],
+        [soon("The vault for Aadhaar numbers"), "—", "Yes"],
+        [soon("Help with the DPDP Act and the GDPR: inventory, erasure and retention"), "—", "Yes"],
+        [soon("Single sign-on and directory checks"), "—", "Yes"],
+        [soon("Access reviews"), "—", "Yes"],
+        [soon("Hardening fixes, and the audit log’s anchors and evidence export"), "—", "Yes"],
       ],
-      note: "Standard is AGPL-3.0 and free. Enterprise is source-available under a commercial licence, licensed per machine.",
+      note: byRelease(
+        "Standard is AGPL-3.0 and free. Enterprise is source-available under a commercial licence, licensed per machine. From the next release, reading what the Enterprise privacy features recorded, such as the DPDP inventory and earlier scans’ findings, stays free, and masks already made keep working without a licence.",
+        "Standard is AGPL-3.0 and free. Enterprise is source-available under a commercial licence, licensed per machine. Reading what the Enterprise privacy features recorded, such as the DPDP inventory and earlier scans’ findings, stays free, and masks already made keep working without a licence.",
+      ),
     },
     {
       kind: "grid",
@@ -262,6 +280,19 @@ export const securityPage: PageContent = {
       ],
     },
     {
+      kind: "grid",
+      eyebrow: byRelease("In the next release", "Sign-in and evidence"),
+      title: "Stronger sign-in, and more on the record",
+      items: [
+        { title: "A second factor", body: "Passkeys or an authenticator app in every edition. Admins must have one, and sensitive actions ask for a fresh code.", icon: "shield", href: "/product/access" },
+        { title: "Single sign-on", body: "Your company’s own OpenID Connect provider, with hourly checks of your directory for people who have left.", icon: "branch", tag: "Enterprise", href: "/product/access" },
+        { title: "Read-only main", body: "On a new install, only admins and the accounts they choose can change main.", icon: "db" },
+        { title: "Encrypted backups", body: "Backups to a newly set remote bucket are encrypted before they leave, and plain HTTP to another machine is refused.", icon: "rewind" },
+        { title: "An audit log", body: "Who wrote to or read the tables you mark, hash-chained and sent to your SIEM if you like.", icon: "box", href: "/product/audit" },
+        { title: "A hardening report", body: "How Postgres and the install are set up, check by check, with the evidence and the fix.", icon: "pulse", href: "/product/audit" },
+      ],
+    },
+    {
       kind: "code",
       eyebrow: "Supply chain",
       title: "Verify what you install",
@@ -301,6 +332,8 @@ export const securityPage: PageContent = {
       items: [
         { title: "Blackbox", body: "Every schema change, hash-chained and anchored outside the database.", href: "/product/blackbox" },
         { title: "Security log", body: "Sign-ins, keys, password changes, admin grants and refused requests, chained and anchored the same way." },
+        { title: "Audit log", body: "Writes to, and reads of, the tables you mark, hash-chained and verifiable.", tag: byRelease("Next release", undefined), href: "/product/audit" },
+        { title: "Hardening report", body: "Every check with what it found, so a reviewer can see the evidence rather than take a score on trust.", tag: byRelease("Next release", undefined), href: "/product/audit" },
       ],
     },
     {
@@ -362,7 +395,7 @@ export const whyPage: PageContent = {
         "Single primary. Each node keeps compute and storage on one machine; a standby can run on a second machine, but there is no sharding and no networked storage yet.",
         "One standby. High availability is a primary and a hot standby with a witness, not a multi-region cluster.",
         "Not a vector database. It is PostgreSQL, with pgvector bundled for when you need embeddings.",
-        "One shared instance. Accounts own their branches and share main; there are no per-project quotas yet.",
+        byRelease("One shared instance. Accounts own their branches and share main; there are no per-project quotas yet.", "One shared instance. Accounts own their branches, with a limit on how many each can own, and share main; there are no per-project quotas yet."),
       ],
     },
   ],
@@ -604,6 +637,8 @@ export const dataPrivacyPage: PageContent = {
         { title: "Agents see one branch", body: "An agent key opens its own branch and nothing else. It never holds an admin grant, and the console and control-plane API refuse it." },
         { title: "Postgres rules still apply", body: "Row-level security policies and GRANTs work exactly as they do in Postgres, for every client that connects." },
         { title: "Admin power is on the record", body: "Admin grants, sign-ins, failed sign-ins, key changes and refused requests all go into the security log, chained and verifiable." },
+        { title: "Personal data can be masked", body: byRelease("In the next release, Enterprise can mask confirmed personal data for the accounts and agents that don’t need it. Admins always see real values.", "Enterprise can mask confirmed personal data for the accounts and agents that don’t need it. Admins always see real values."), href: "/product/personal-data" },
+        { title: "A second factor", body: byRelease("In the next release, every edition can ask for a passkey or an authenticator code at sign-in, and admins must have one.", "Every edition can ask for a passkey or an authenticator code at sign-in, and admins must have one."), href: "/product/access" },
       ],
     },
     {
@@ -613,8 +648,17 @@ export const dataPrivacyPage: PageContent = {
       body: [
         "The Blackbox records every schema change with who made it, the tool and the full statement. The security log records who came in and what they were refused. Both are append-only on purpose, so plan for that: keep personal data out of schema statements.",
         byRelease("The next release adds query history: the SQL each person ran, never the results, kept for 90 days by default. Each person sees only their own.", "Query history keeps the SQL each person ran, never the results, for 90 days by default. Each person sees only their own."),
+        byRelease(
+          "It also adds an audit log, off until you turn it on. By default it keeps who did what to which table, with no SQL text and no values, for a year. Forensic mode keeps the text for 30 days, and one person’s text can be removed.",
+          "The audit log is off until you turn it on. By default it keeps who did what to which table, with no SQL text and no values, for a year. Forensic mode keeps the text for 30 days, and one person’s text can be removed.",
+        ),
       ],
-      bullets: ["Blackbox: schema changes, who, which tool", "Security log: sign-ins, keys, grants, refusals", byRelease("Next release, query history: SQL text only, 90 days by default", "Query history: SQL text only, 90 days by default")],
+      bullets: [
+        "Blackbox: schema changes, who, which tool",
+        "Security log: sign-ins, keys, grants, refusals",
+        byRelease("Next release, query history: SQL text only, 90 days by default", "Query history: SQL text only, 90 days by default"),
+        byRelease("Next release, audit log: no SQL text or values by default, a year", "Audit log: no SQL text or values by default, a year"),
+      ],
       visual: "record",
       reverse: true,
     },
@@ -693,6 +737,8 @@ export const regulatedPage: PageContent = {
         ["Was that record edited afterwards?", "The hash chain (fox blackbox verify) and signed anchors kept off the machine, checked by the free fox-verify"],
         ["Who approved the production change?", "The change request: who asked, who approved, and what was applied. fox request show"],
         ["Who signed in, made keys or became an admin?", "The security log, chained and anchored the same way. fox audit verify"],
+        ["Who wrote to or read this table?", byRelease("In the next release, the audit log, for the tables you mark. fox audit-log show", "The audit log, for the tables you mark. fox audit-log show")],
+        ["Who can reach what, and who approved it?", byRelease("In the next release, an access review, decided line by line and signed off (Enterprise)", "An access review, decided line by line and signed off (Enterprise). fox access campaign")],
         ["Can you go back to before an incident?", "Point-in-time restore, and a branch of main as it was just before any Blackbox entry"],
         ["Where does the data live?", "On your machines. No telemetry, and backups go only where you point them"],
         ["Can you hand the evidence over?", "fox blackbox export writes every entry as JSON lines for fox-verify to check (Enterprise)"],
@@ -709,6 +755,7 @@ export const regulatedPage: PageContent = {
         "Data stays where you install it. FoxByte has no hosted service and sends no telemetry.",
         "Every person and agent logs in as their own Postgres role, so access and the record follow the individual.",
         byRelease("The next release adds personal-data discovery: a scan of a branch for where it holds personal data, showing where and never the values.", "Personal-data discovery in Enterprise scans a branch for where it holds personal data, showing where and never the values."),
+        byRelease("Also in the next release, for Enterprise: masking for the accounts that don’t need real values, and a vault that keeps Aadhaar numbers out of your tables.", "Enterprise also masks personal data for the accounts that don’t need real values, and keeps Aadhaar numbers out of your tables in a vault."),
       ],
     },
     {
@@ -735,8 +782,8 @@ export const regulatedPage: PageContent = {
   ],
   related: [
     { label: "Blackbox", href: "/product/blackbox" },
-    { label: "Security", href: "/security" },
-    { label: "Data privacy", href: "/privacy" },
+    { label: "Personal data", href: "/product/personal-data" },
+    { label: "Audit and hardening", href: "/product/audit" },
   ],
   cta: { title: "Tell us what your auditors ask for.", lede: "We will show you where FoxByte keeps the answer, and say plainly where it does not." },
 };
@@ -797,7 +844,7 @@ export const supportPage: PageContent = {
       items: [
         "Offline and air-gapped installs: the installer fetches the CLI from GitHub releases and the engine images from GHCR.",
         byRelease("Encryption at rest: use full-disk encryption on the machine, and server-side encryption on the backup bucket.", "Encryption of the database on disk: use full-disk encryption on the machine. Backups sent to a newly set remote bucket are encrypted before they leave."),
-        "Projects and quotas: accounts own their branches and share main, with no per-project limits.",
+        byRelease("Projects and quotas: accounts own their branches and share main, with no per-project limits.", "Projects and quotas: accounts own their branches and share main. Each account can own a limited number of branches, 20 by default, but there are no per-project limits."),
         "Imports from Oracle and SQL Server: imports come from PostgreSQL, MySQL, MariaDB, MongoDB and files.",
         "On macOS the installer cannot check the release signature, because macOS ships LibreSSL rather than OpenSSL 3; it checks every file against SHA256SUMS and warns, and FOX_REQUIRE_SIGNATURE=1 makes it stop instead.",
         "What the Blackbox records, and what it does not, is set out on the Blackbox page.",
