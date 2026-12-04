@@ -36,7 +36,7 @@ export const posts: Post[] = [
         heading: "Who changed it",
         paragraphs: [
           "Every change to a table, view, index, function, type, trigger, policy or privilege is written down by event triggers inside the database, in the same transaction as the change itself. If the change rolls back, so does its entry; if it commits, the entry is there.",
-          "Each entry names the login role that made it. The gateway logs every person in as their own Postgres role and every agent as an agent role, and a client cannot change its login, so that part cannot be forged. The tool, application_name, is whatever the client says it is: useful for reading, not proof. An application that shares one login between many people is recorded as that login.",
+          "Each entry names the login role that made it. The gateway logs every person in as their own Postgres role and every agent as an agent role, so the entry does not depend on what the client says about itself. The tool, application_name, is whatever the client says it is: useful for reading, not proof. An application that shares one login between many people is recorded as that login.",
         ],
         bullets: [
           "Also recorded: TRUNCATE from anyone, an agent’s UPDATE and DELETE, once per statement, and every change the guardrails refused, as BLOCKED.",

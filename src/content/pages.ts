@@ -701,10 +701,11 @@ export const regulatedPage: PageContent = {
     },
     {
       kind: "list",
+      id: "privacy-rules",
       eyebrow: "Privacy rules",
-      title: "Helps with, never a compliance claim",
+      title: "Help with the DPDP Act and the GDPR",
       items: [
-        "India’s DPDP Act, the GDPR and sector regulators’ IT rules ask for accountability, access control and the ability to show what happened. FoxByte supplies the records; meeting the rule is still your process and your lawyers’ call.",
+        "FoxByte helps you meet your DPDP Act and GDPR obligations. Both ask for accountability, access control and the ability to show what happened, and FoxByte supplies the records. Meeting the rule is still your process and your lawyers’ call.",
         "Data stays where you install it. FoxByte has no hosted service and sends no telemetry.",
         "Every person and agent logs in as their own Postgres role, so access and the record follow the individual.",
         byRelease("The next release adds personal-data discovery: a scan of a branch for where it holds personal data, showing where and never the values.", "Personal-data discovery in Enterprise scans a branch for where it holds personal data, showing where and never the values."),

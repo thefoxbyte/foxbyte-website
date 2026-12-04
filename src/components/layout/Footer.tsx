@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { footerColumns, site } from "@/content/site";
 import { CookieChoices } from "@/components/analytics/ConsentBanner";
 import { GitHubIcon, InstagramIcon, XIcon } from "@/components/ui/icons";
@@ -13,6 +14,11 @@ export function Footer() {
           <div className={styles.brand}>
             <Wordmark height={22} tone="onDark" />
             <p>PostgreSQL you run yourself, with every schema change on record and AI kept safely off main.</p>
+            <p>
+              <Link href="/regulated#privacy-rules" className={styles.laws}>
+                FoxByte helps you meet your DPDP Act and GDPR obligations.
+              </Link>
+            </p>
             <ul className={styles.social}>
               {[
                 { label: "FoxByte on GitHub", href: site.github, icon: <GitHubIcon /> },
