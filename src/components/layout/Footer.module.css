@@ -22,6 +22,15 @@
   max-width: 34ch;
 }
 
+.laws {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.laws:hover {
+  color: #ffffff;
+}
+
 .social {
   list-style: none;
   margin: 4px 0 0;

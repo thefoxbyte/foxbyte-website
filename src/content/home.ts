@@ -112,6 +112,13 @@ export const faqs = [
     a: "No. FoxByte runs on your own laptop or server, and so do Realtime, the Blackbox and the console. Backups only leave the machine if you send them to a bucket you choose.",
   },
   {
+    q: "Does FoxByte help with the DPDP Act and the GDPR?",
+    a: byRelease(
+      "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. The next release adds Enterprise tools to find, mask and erase personal data. No product makes you compliant on its own.",
+      "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. Enterprise adds tools to find, mask and erase personal data. No product makes you compliant on its own.",
+    ),
+  },
+  {
     q: "Is this a new database I have to learn?",
     a: "No. It’s PostgreSQL 18, unmodified. Your drivers, ORM and SQL work as they do today. You change one connection string.",
   },
