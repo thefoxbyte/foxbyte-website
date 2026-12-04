@@ -1,4 +1,5 @@
 import type { PageContent } from "./types";
+import { byRelease } from "./release";
 
 const install = { label: "Install FoxByte", href: "/download", primary: true };
 
@@ -183,10 +184,10 @@ export const productPages: PageContent[] = [
         lede: "So that nobody has to take “every change” on trust.",
         items: [
           "Recorded as it happens: CREATE and ALTER of tables, views, indexes, functions, types, triggers and policies; DROP of tables, views, indexes, sequences, schemas, types and functions; GRANT and REVOKE, though the entry does not name the object; TRUNCATE by anyone; an agent’s UPDATE and DELETE; every change the guardrails refused.",
-          "Not recorded: reads; a person’s INSERT, UPDATE and DELETE; dropping a trigger, policy, procedure, aggregate or foreign table; sequences, new schemas, extensions and comments.",
-          "Never seen by the event triggers, because they sit outside any one database: roles, role memberships, databases, tablespaces and settings. Other databases in the same Postgres are not recorded at all.",
-          "A database superuser can stop the event triggers for a session or for everyone, and what they change then is not recorded. Clients and agents log in without that power, so they cannot.",
-          "The next release adds a catalog scan: every five minutes it compares the schema with what it saw last, and records what the triggers missed and the global objects above, with who made the change marked unknown.",
+          byRelease("Not recorded: reads; a person’s INSERT, UPDATE and DELETE; dropping a trigger, policy, procedure, aggregate or foreign table; sequences, new schemas, extensions and comments.", "Not recorded: reads; a person’s INSERT, UPDATE and DELETE; new schemas, sequences, extensions and comments."),
+          byRelease("Never seen by the event triggers, because they sit outside any one database: roles, role memberships, databases, tablespaces and settings. Other databases in the same Postgres are not recorded at all.", "Recorded within five minutes by a catalog scan, with who made the change marked unknown: dropping a trigger, policy, procedure, aggregate or foreign table; and roles, role memberships, databases, tablespaces and role settings, which sit outside any one database. Schema changes in other databases in the same Postgres are not recorded at all."),
+          byRelease("A database superuser can stop the event triggers for a session or for everyone, and what they change then is not recorded. Clients and agents log in as ordinary roles, not as superusers.", "A database superuser can stop the event triggers for a session or for everyone. The same scan records what they changed, unless it was undone before the scan ran. Clients and agents log in without that power, so they cannot."),
+          ...byRelease(["The next release adds a catalog scan: every five minutes it compares the schema with what it saw last, and records what the triggers missed and the global objects above, with who made the change marked unknown."], []),
         ],
       },
       {
@@ -240,7 +241,7 @@ export const productPages: PageContent[] = [
     crumb: "Guardrails",
     meta: {
       title: "Postgres guardrails: stop destructive SQL before it runs",
-      description: "FoxByte blocks DROP and TRUNCATE by policy, refuses agent DELETE and UPDATE without a WHERE, and from the next release caps the rows an agent may change per statement and per hour.",
+      description: byRelease("FoxByte blocks DROP and TRUNCATE by policy, refuses agent DELETE and UPDATE without a WHERE, and from the next release caps the rows an agent may change per statement and per hour.", "FoxByte blocks DROP and TRUNCATE by policy, refuses agent DELETE and UPDATE without a WHERE, and caps the rows an agent may change per statement and per hour."),
     },
     hero: {
       eyebrow: "Guardrails",
@@ -258,14 +259,14 @@ export const productPages: PageContent[] = [
         items: [
           { title: "No silent drops", body: "DROP TABLE, DROP SCHEMA and TRUNCATE are blocked by policy unless an admin overrides them, and the attempt is recorded.", icon: "shield" },
           { title: "No WHERE, no run", body: "An agent’s UPDATE or DELETE without a WHERE is refused outright.", icon: "box" },
-          { title: "Row limits", body: "In the next release: an agent may change at most 100 rows of a table per statement, and 1,000 rows of a table per hour.", icon: "pulse" },
+          { title: "Row limits", body: byRelease("In the next release: an agent may change at most 100 rows of a table per statement, and 1,000 rows of a table per hour.", "An agent may change at most 100 rows of a table per statement, and 1,000 rows of a table per hour."), icon: "pulse" },
         ],
       },
       {
         kind: "table",
         eyebrow: "Measured",
         title: "Why a row counter",
-        lede: "PostgreSQL 18 in a 4-vCPU, 4 GiB test VM, a 1,000,000-row table, median of seven rounds, in milliseconds. The row counter ships in the next release.",
+        lede: byRelease("PostgreSQL 18 in a 4-vCPU, 4 GiB test VM, a 1,000,000-row table, median of seven rounds, in milliseconds. The row counter ships in the next release.", "PostgreSQL 18 in a 4-vCPU, 4 GiB test VM, a 1,000,000-row table, median of seven rounds, in milliseconds."),
         head: ["Case", "No guard", "Row counter", "Transition table"],
         rows: [
           ["A person updates every row", "2,443", "3,195", "2,653"],
@@ -279,7 +280,7 @@ export const productPages: PageContent[] = [
         kind: "code",
         eyebrow: "Tuning",
         title: "Change the limits per table",
-        body: "From the next release, both limits can be set per table and per branch. fox policy check tells you whether a statement would be blocked before you run it. An admin can let a single statement through when it really is meant.",
+        body: byRelease("From the next release, both limits can be set per table and per branch. fox policy check tells you whether a statement would be blocked before you run it. An admin can let a single statement through when it really is meant.", "Both limits can be set per table and per branch. fox policy check tells you whether a statement would be blocked before you run it. An admin can let a single statement through when it really is meant."),
         lines: ["$ fox guardrail limit --table orders 500", "$ fox guardrail budget --table orders --per 1h 5000", "$ fox policy check \"DROP TABLE invoices\""],
       },
       {
@@ -456,8 +457,8 @@ export const productPages: PageContent[] = [
         title: "What is inside",
         items: [
           { title: "Dashboard", body: "Every branch with its state, size and connection string; create, suspend, resume and delete.", icon: "db" },
-          { title: "SQL console", body: "Run queries against any branch and open any row as JSON. Autocomplete and query history come in the next release.", icon: "pulse" },
-          { title: "Tables and structure", body: "Browse a table’s rows, columns and indexes. The next release adds sorting, filtering and editing rows, and each object’s CREATE script.", icon: "box" },
+          { title: "SQL console", body: byRelease("Run queries against any branch and open any row as JSON. Autocomplete and query history come in the next release.", "Run queries against any branch, with autocomplete and your own query history, and open any row as JSON."), icon: "pulse" },
+          { title: "Tables and structure", body: byRelease("Browse a table’s rows, columns and indexes. The next release adds sorting, filtering and editing rows, and each object’s CREATE script.", "Browse a table’s rows, columns and indexes; sort, filter and edit rows; and read each object’s CREATE script."), icon: "box" },
           { title: "Blackbox and requests", body: "Filter changes by actor, table, risk and kind; branch from before any entry; review change requests.", icon: "shield" },
           { title: "Import and pipelines", body: "Bring data in from another database or a file, and run pipelines.", icon: "import" },
           { title: "API keys", body: "Make keys for people and for AI agents, and revoke them in one click.", icon: "branch" },
@@ -465,7 +466,7 @@ export const productPages: PageContent[] = [
       },
       {
         kind: "code",
-        eyebrow: "In the next release",
+        eyebrow: byRelease("In the next release", "Results"),
         title: "Take results with you, in the format you need",
         body: "CSV, TSV, JSON, Markdown, INSERT statements and Excel workbooks, from the console or the CLI. Query history keeps your SQL for 90 days, never the results.",
         lines: ["$ fox sql --format csv \"SELECT …\" > out.csv", "$ fox sql --format xlsx \"SELECT …\" > out.xlsx", "$ fox export \"SELECT …\" > all.csv", "$ fox history --search orders"],

@@ -1,4 +1,5 @@
 import type { PageContent } from "./types";
+import { byRelease } from "./release";
 import { site } from "./site";
 
 const repo = "https://github.com/thefoxbyte/foxbyte";
@@ -53,8 +54,8 @@ export const aiAgentsPage: PageContent = {
       kind: "split",
       eyebrow: "Guardrails",
       title: "It can experiment. It cannot wreck.",
-      body: ["Destructive commands are blocked by policy, and a DELETE or UPDATE without a WHERE is refused. In the next release, one that reaches past 100 rows of a table is stopped at row 101, before anything is lost."],
-      bullets: ["Next release: at most 1,000 rows of a table per hour, per agent.", "Every refusal is recorded in the Blackbox.", "An agent can propose changes to main; only a person can approve them."],
+      body: [byRelease("Destructive commands are blocked by policy, and a DELETE or UPDATE without a WHERE is refused. In the next release, one that reaches past 100 rows of a table is stopped at row 101, before anything is lost.", "Destructive commands are blocked by policy, and a DELETE or UPDATE without a WHERE is refused. One that reaches past 100 rows of a table is stopped at row 101, before anything is lost.")],
+      bullets: [byRelease("Next release: at most 1,000 rows of a table per hour, per agent.", "At most 1,000 rows of a table per hour, per agent."), "Every refusal is recorded in the Blackbox.", "An agent can propose changes to main; only a person can approve them."],
       visual: "refuse",
       reverse: true,
     },
@@ -63,7 +64,7 @@ export const aiAgentsPage: PageContent = {
       title: "Questions about agents",
       items: [
         { q: "Which agent frameworks work?", a: "Any MCP client, or anything that can make an HTTP call and speak the Postgres wire protocol." },
-        { q: "Can an agent wipe a table?", a: "Not without a WHERE, and never with TRUNCATE or DROP TABLE unless an admin overrides the policy. From the next release, not more than 100 rows in a statement either." },
+        { q: "Can an agent wipe a table?", a: byRelease("Not without a WHERE, and never with TRUNCATE or DROP TABLE unless an admin overrides the policy. From the next release, not more than 100 rows in a statement either.", "Not without a WHERE, and never with TRUNCATE or DROP TABLE unless an admin overrides the policy. Nor can it change more than 100 rows in a statement.") },
         { q: "Does one agent see another agent’s data?", a: "No. Its key opens only its own branch, and other people’s branches answer “not found”." },
         { q: "Is the agent’s work lost when its branch is deleted?", a: "Its schema changes can be turned into a change request first. Approving it applies the same statements to main, still attributed to the agent." },
       ],
@@ -180,7 +181,7 @@ export const pricingPage: PageContent = {
         ["Branching, gateway, backups, point-in-time restore", "Yes", "Yes"],
         ["Blackbox: the hash-chained record of every schema change", "Yes", "Yes"],
         ["Agent guardrails: TRUNCATE blocked, no DELETE or UPDATE without a WHERE", "Yes", "Yes"],
-        ["Row limits for agents (next release)", "Yes", "Yes"],
+        [byRelease("Row limits for agents (next release)", "Row limits for agents"), "Yes", "Yes"],
         ["Imports from Postgres, MySQL, MariaDB, MongoDB and files", "Yes", "Yes"],
         ["Checking anchors: fox blackbox integrity, fox-verify", "Yes", "Yes"],
         ["The security log and its anchors", "Yes", "Yes"],
@@ -285,10 +286,10 @@ export const securityPage: PageContent = {
       eyebrow: "Threat model",
       title: "Who FoxByte defends against, and where it stops",
       items: [
-        "People and agents who log in through FoxByte. None of them is a superuser: they cannot stop the Blackbox, write to it, forge who they are, or reach a branch that is not theirs.",
+        byRelease("People and agents who log in through FoxByte. Each logs in as an ordinary Postgres role with its own password, and the gateway opens only main and the branches that are theirs.", "People and agents who log in through FoxByte. None of them is a superuser: they cannot stop the Blackbox, write to it, forge who they are, or reach a branch that is not theirs."),
         "Someone on the network. Services listen on loopback until you open them, TLS refuses to fall back to plain text, and sign-ins are throttled.",
-        "A database superuser can stop the Blackbox’s event triggers. Signed anchors kept off the machine prove that recorded history was not rewritten; the next release also records what the triggers missed.",
-        "Root on the machine can read the disk and the anchor key there. Encryption at rest is not built in yet: use full-disk encryption, and server-side encryption on the backup bucket. Anchors kept elsewhere stay the proof.",
+        byRelease("A database superuser can stop the Blackbox’s event triggers. Signed anchors kept off the machine prove that recorded history was not rewritten; the next release also records what the triggers missed.", "A database superuser can stop the Blackbox’s event triggers. Signed anchors kept off the machine prove that recorded history was not rewritten, and a scan every five minutes records what the triggers missed."),
+        byRelease("Root on the machine can read the disk and the anchor key there. Encryption at rest is not built in yet: use full-disk encryption, and server-side encryption on the backup bucket. Anchors kept elsewhere stay the proof.", "Root on the machine can read the disk and the anchor key there. The database on disk is not encrypted by FoxByte, so use full-disk encryption. Backups sent to a newly set remote bucket are encrypted before they leave, and the key stays on the machine. Anchors kept elsewhere stay the proof."),
         "No independent penetration test has been done yet. Reports go through the private process below.",
       ],
     },
@@ -562,13 +563,21 @@ export const dataPrivacyPage: PageContent = {
       kind: "list",
       eyebrow: "Full disclosure",
       title: "Every connection FoxByte makes to the outside",
-      lede: "None of these carries your data. Once installed, FoxByte runs without an internet connection: the update check gives up quietly and the console falls back to system fonts.",
+      lede: byRelease("None of these sends your data to us. Once installed, FoxByte runs without an internet connection: the update check gives up quietly and the console falls back to system fonts.", "None of these sends your data to us. Once installed, FoxByte runs without an internet connection: the update check gives up quietly and the console brings its own fonts."),
       items: [
         "An update check. fox start asks GitHub whether a newer release exists, and fox check reports your version. It sends nothing about your data. FOX_NO_UPDATE_CHECK=1 turns it off.",
         "Downloads you ask for. Installing, fox update and fox upgrade fetch signed releases from GitHub and engine images from GitHub’s container registry.",
-        "Web fonts. The console loads its fonts from Google Fonts, so your browser contacts Google when you open it.",
+        ...byRelease(["Web fonts. The console loads its fonts from Google Fonts, so your browser contacts Google when you open it."], []),
         "Sign-in with GitHub or Google, only if you configure it. Otherwise accounts are email and password, checked on your machine.",
-        "Backups and anchor copies, only to a bucket you set with fox backup target set or fox blackbox anchor-target set.",
+        byRelease("Backups and anchor copies, only to a bucket you set with fox backup target set.", "Backups and anchor copies, only to a bucket you set with fox backup target set or fox blackbox anchor-target set."),
+        ...byRelease(
+          [],
+          [
+            "Single sign-on and the company directory, only if an admin sets them up.",
+            "Audit log forwarding, only to the https or syslog address you set. It sends the statements it recorded, so treat that address as holding your data.",
+            "Retention and breach notices, only to the webhook you set.",
+          ],
+        ),
         "Imports, only from the source you name. Importing from private networks is for admins, and cloud metadata addresses are refused.",
       ],
     },
@@ -591,7 +600,7 @@ export const dataPrivacyPage: PageContent = {
       title: "Who can see what",
       columns: 2,
       items: [
-        { title: "Branches belong to their maker", body: "Everyone shares main. A branch made through the console, the API or an agent is its maker’s; other people’s branches are not listed and answer “not found”, through the gateway too." },
+        { title: "Branches belong to their maker", body: byRelease("Everyone shares main. A branch made through the console, the API or an agent is its maker’s; other people’s branches are not listed and answer “not found”, through the gateway too.", "Everyone can read main; on a new install, only admins and the accounts they grant can change it. A branch made through the console, the API or an agent is its maker’s; other people’s branches are not listed and answer “not found”, through the gateway too.") },
         { title: "Agents see one branch", body: "An agent key opens its own branch and nothing else. It never holds an admin grant, and the console and control-plane API refuse it." },
         { title: "Postgres rules still apply", body: "Row-level security policies and GRANTs work exactly as they do in Postgres, for every client that connects." },
         { title: "Admin power is on the record", body: "Admin grants, sign-ins, failed sign-ins, key changes and refused requests all go into the security log, chained and verifiable." },
@@ -603,9 +612,9 @@ export const dataPrivacyPage: PageContent = {
       title: "Records about people, and how long they last",
       body: [
         "The Blackbox records every schema change with who made it, the tool and the full statement. The security log records who came in and what they were refused. Both are append-only on purpose, so plan for that: keep personal data out of schema statements.",
-        "The next release adds query history: the SQL each person ran, never the results, kept for 90 days by default. Each person sees only their own.",
+        byRelease("The next release adds query history: the SQL each person ran, never the results, kept for 90 days by default. Each person sees only their own.", "Query history keeps the SQL each person ran, never the results, for 90 days by default. Each person sees only their own."),
       ],
-      bullets: ["Blackbox: schema changes, who, which tool", "Security log: sign-ins, keys, grants, refusals", "Next release, query history: SQL text only, 90 days by default"],
+      bullets: ["Blackbox: schema changes, who, which tool", "Security log: sign-ins, keys, grants, refusals", byRelease("Next release, query history: SQL text only, 90 days by default", "Query history: SQL text only, 90 days by default")],
       visual: "record",
       reverse: true,
     },
@@ -622,8 +631,8 @@ export const dataPrivacyPage: PageContent = {
       eyebrow: "Not yet",
       title: "What FoxByte does not do for you yet",
       items: [
-        "Encryption at rest. FoxByte does not add its own encryption to stored data yet. Use disk encryption on the machine (FileVault, BitLocker or LUKS) and server-side encryption on your backup bucket.",
-        "Self-hosted console fonts. Until the console bundles its own fonts, opening it makes a request to Google Fonts.",
+        byRelease("Encryption at rest. FoxByte does not add its own encryption to stored data yet. Use disk encryption on the machine (FileVault, BitLocker or LUKS) and server-side encryption on your backup bucket.", "Encryption of the database on disk. Use disk encryption on the machine (FileVault, BitLocker or LUKS). Backups sent to a newly set remote bucket are encrypted before they leave."),
+        ...byRelease(["Self-hosted console fonts. Until the console bundles its own fonts, opening it makes a request to Google Fonts."], []),
         "Compliance by itself. FoxByte gives you controls and evidence, but no product makes you compliant with a regulation on its own. Check your obligations with your counsel.",
       ],
     },
@@ -632,7 +641,7 @@ export const dataPrivacyPage: PageContent = {
       title: "Privacy questions",
       items: [
         { q: "Can FoxByte, the company, see my data?", a: "No. FoxByte runs on your machines, sends no telemetry and has no service in the path of your data. We could not see it if we wanted to." },
-        { q: "Does FoxByte work without the internet?", a: "Yes, once installed. Installing and updating need GitHub, but the database, branches, the Blackbox and the console all run offline. The update check gives up quietly and the console falls back to system fonts." },
+        { q: "Does FoxByte work without the internet?", a: byRelease("Yes, once installed. Installing and updating need GitHub, but the database, branches, the Blackbox and the console all run offline. The update check gives up quietly and the console falls back to system fonts.", "Yes, once installed. Installing and updating need GitHub, but the database, branches, the Blackbox and the console all run offline. The update check gives up quietly.") },
         { q: "Where are accounts and keys kept?", a: "In a small accounts database on the machine that runs FoxByte. Passwords are bcrypt hashes, keys and session tokens are SHA-256 hashes, and none of it leaves the machine." },
         { q: "Does FoxByte make me compliant with GDPR or India’s DPDP Act?", a: "Not by itself. It helps: data stays where you put it, access is per person, and the Blackbox and security log give you evidence of who changed what. Whether that meets your obligations is a question for your counsel." },
         { q: "What does this website collect?", a: "Page views, through Google Analytics 4, and only if you accept its cookies. There is no advertising. The website privacy page covers that and the few preferences kept in your browser." },
@@ -698,7 +707,7 @@ export const regulatedPage: PageContent = {
         "India’s DPDP Act, the GDPR and sector regulators’ IT rules ask for accountability, access control and the ability to show what happened. FoxByte supplies the records; meeting the rule is still your process and your lawyers’ call.",
         "Data stays where you install it. FoxByte has no hosted service and sends no telemetry.",
         "Every person and agent logs in as their own Postgres role, so access and the record follow the individual.",
-        "The next release adds personal-data discovery: a scan of a branch for where it holds personal data, showing where and never the values.",
+        byRelease("The next release adds personal-data discovery: a scan of a branch for where it holds personal data, showing where and never the values.", "Personal-data discovery in Enterprise scans a branch for where it holds personal data, showing where and never the values."),
       ],
     },
     {
@@ -706,7 +715,7 @@ export const regulatedPage: PageContent = {
       eyebrow: "Not yet",
       title: "What a procurement checklist will find missing",
       items: [
-        "Encryption at rest is not built in. Use full-disk encryption on the machine and server-side encryption on the backup bucket.",
+        byRelease("Encryption at rest is not built in. Use full-disk encryption on the machine and server-side encryption on the backup bucket.", "The database on disk is not encrypted by FoxByte: use full-disk encryption on the machine. Backups sent to a newly set remote bucket are encrypted before they leave."),
         "Offline and air-gapped installs are not supported yet: the installer fetches from GitHub and GHCR.",
         "Imports come from PostgreSQL, MySQL, MariaDB, MongoDB and files, not yet Oracle or SQL Server.",
         "No independent penetration test has been done yet.",
@@ -786,7 +795,7 @@ export const supportPage: PageContent = {
       title: "What it does not do yet",
       items: [
         "Offline and air-gapped installs: the installer fetches the CLI from GitHub releases and the engine images from GHCR.",
-        "Encryption at rest: use full-disk encryption on the machine, and server-side encryption on the backup bucket.",
+        byRelease("Encryption at rest: use full-disk encryption on the machine, and server-side encryption on the backup bucket.", "Encryption of the database on disk: use full-disk encryption on the machine. Backups sent to a newly set remote bucket are encrypted before they leave."),
         "Projects and quotas: accounts own their branches and share main, with no per-project limits.",
         "Imports from Oracle and SQL Server: imports come from PostgreSQL, MySQL, MariaDB, MongoDB and files.",
         "On macOS the installer cannot check the release signature, because macOS ships LibreSSL rather than OpenSSL 3; it checks every file against SHA256SUMS and warns, and FOX_REQUIRE_SIGNATURE=1 makes it stop instead.",

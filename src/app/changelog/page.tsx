@@ -29,17 +29,30 @@ export default function ChangelogPage() {
           <ol className={styles.timeline}>
             {releases.map((r) => (
               <li key={r.version} className={styles.release}>
-                <div className={`${styles.version} ${r.version === "Unreleased" ? styles.unreleased : ""}`}>
+                <div className={`${styles.version} ${r.unreleased ? styles.unreleased : ""}`}>
                   <b>{r.version}</b>
                   {r.date.match(/^\d/) ? <time dateTime={r.date.slice(0, 10)}>{r.date}</time> : <span>{r.date}</span>}
                 </div>
-                <Reveal className={styles.notes}>
+                <Reveal className={styles.notes} amount={0.02}>
                   <h2>{r.title}</h2>
-                  <ul>
-                    {r.items.map((i) => (
-                      <li key={i}>{i}</li>
-                    ))}
-                  </ul>
+                  {r.items && (
+                    <ul>
+                      {r.items.map((i) => (
+                        <li key={i}>{i}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {r.groups?.map((g) => (
+                    <div key={g.title} className={styles.group}>
+                      <h3>{g.title}</h3>
+                      {g.note && <p>{g.note}</p>}
+                      <ul>
+                        {g.items.map((i) => (
+                          <li key={i}>{i}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
                 </Reveal>
               </li>
             ))}
