@@ -1,4 +1,3 @@
-import { byRelease } from "./release";
 
 export const heroScript = [
   { cmd: "fox branch create ai-sandbox", out: "✓ full copy of main · ready · main untouched", tone: "ok" },
@@ -57,7 +56,7 @@ export const storySteps = [
   {
     key: "04 · Protect",
     title: "Mistakes stop before they land",
-    body: byRelease("Dropping a table needs an admin. An agent’s DELETE or UPDATE without a WHERE is refused. In the next release, an agent that tries to change more than 100 rows is stopped at row 101, and nothing is lost.", "Dropping a table needs an admin. An agent’s DELETE or UPDATE without a WHERE is refused. An agent that tries to change more than 100 rows is stopped at row 101, and nothing is lost."),
+    body: "Dropping a table needs an admin. An agent’s DELETE or UPDATE without a WHERE is refused. An agent that tries to change more than 100 rows is stopped at row 101, and nothing is lost.",
     enterprise: false,
   },
 ] as const;
@@ -91,7 +90,7 @@ export const editions = {
     "Imports from Postgres, MySQL, MariaDB and MongoDB",
     "Guardrails for people and agents",
     "Web console, MCP server and SDKs",
-    byRelease("Passkeys, an audit log and a hardening report · next release", "Passkeys, an audit log and a hardening report"),
+    "Passkeys, an audit log and a hardening report",
   ],
   enterprise: [
     "Realtime change feed, on your servers",
@@ -100,7 +99,7 @@ export const editions = {
     "Your own policy rules and impact analysis",
     "Change requests from a branch to main",
     "Compliance export bundle",
-    byRelease("Masking, a vault and single sign-on · next release", "Masking, a vault and single sign-on"),
+    "Masking, a vault and single sign-on",
   ],
 } as const;
 
@@ -115,10 +114,7 @@ export const faqs = [
   },
   {
     q: "Does FoxByte help with the DPDP Act and the GDPR?",
-    a: byRelease(
-      "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. The next release adds Enterprise tools to find, mask and erase personal data. No product makes you compliant on its own.",
-      "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. Enterprise adds tools to find, mask and erase personal data. No product makes you compliant on its own.",
-    ),
+    a: "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. Enterprise adds tools to find, mask and erase personal data. No product makes you compliant on its own.",
   },
   {
     q: "Is this a new database I have to learn?",
@@ -130,7 +126,7 @@ export const faqs = [
   },
   {
     q: "Can AI agents damage my data?",
-    a: byRelease("They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused; in the next release, anything past 100 rows of a table is stopped too. An agent can propose changes, but only a person can approve them.", "They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused, and anything past 100 rows of a table is stopped. An agent can propose changes, but only a person can approve them."),
+    a: "They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused, and anything past 100 rows of a table is stopped. An agent can propose changes, but only a person can approve them.",
   },
   {
     q: "Will using FoxByte make my app open source?",

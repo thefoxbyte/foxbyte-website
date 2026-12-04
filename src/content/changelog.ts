@@ -1,15 +1,13 @@
-import { nextRelease } from "./release";
-
 export type ReleaseGroup = { title: string; note?: string; items: string[] };
 
 export type Release = { version: string; date: string; title: string; unreleased?: boolean; items?: string[]; groups?: ReleaseGroup[] };
 
 export const releases: Release[] = [
   {
-    version: nextRelease.version || "Next release",
-    date: nextRelease.date || "Not released yet",
+    version: "Latest",
+    date: "December 2026",
     title: "Personal data, privacy law, sign-in and audit",
-    unreleased: !nextRelease.version,
+    unreleased: true,
     groups: [
       {
         title: "Personal data and masking",
@@ -19,6 +17,7 @@ export const releases: Release[] = [
           "A report of where Aadhaar numbers are exposed, in tables and in the logs.",
           "Mask confirmed columns for the accounts you choose, and make branches that open only once their marked columns are masked (fox mask).",
           "Let one account see real values on one branch, with every read audited.",
+          "Embeddings, chunks and summaries are traced to the text they were built from, hidden wherever that text is masked, and erased with it.",
         ],
       },
       {
@@ -47,6 +46,7 @@ export const releases: Release[] = [
           "Single sign-on over OpenID Connect, groups that give access, domains that must use it, and hourly checks of your LDAP or Active Directory for people who have left (Enterprise).",
           "An access review: who can reach what and who has gone quiet, approved or revoked line by line (Enterprise).",
           "On a new install, only admins and the accounts they grant can change main. Everyone else can read it. Existing installs stay as they are until an admin switches.",
+          "A deleted account becomes a pseudonym in the security log, people can download or delete their own account through the API, and the security log can be given a retention period.",
         ],
       },
       {
@@ -54,6 +54,7 @@ export const releases: Release[] = [
         items: [
           "An audit log of changes to the schema, to roles and to the tables you mark, and of who read them if you ask for it. It can be forwarded to your SIEM (fox audit-log).",
           "The Blackbox records what its event triggers miss: a catalog scan every five minutes, with who made the change marked unknown (fox blackbox scan).",
+          "An agent’s data changes are recorded with their values as placeholders. The original text is kept apart, readable only by FoxByte itself, so an erasure can remove it.",
           "Anchors can be kept in their own Object Lock bucket, and fox-verify reads them from there (fox blackbox anchor-target).",
           "A report on how PostgreSQL and the install are set up, with the evidence and the fix for each check (fox hardening). Making the fixes for you is Enterprise.",
         ],
@@ -83,7 +84,7 @@ export const releases: Release[] = [
           "Realtime can stream only the columns you name, and refuses confirmed personal data unless you allow it.",
           "A warning wherever a branch hands on personal data that is not masked, and a limit on how many branches an account can own.",
           "On a Mac, one command installs FoxByte and sets up its virtual machine.",
-          "Security and reliability fixes throughout, among them: a branch in use is no longer suspended, and Realtime tells a client it cannot replay from its position instead of skipping ahead.",
+          "Security and reliability fixes throughout, among them: a client can drop its own temporary tables, a branch in use is no longer suspended, and Realtime tells a client it cannot replay from its position instead of skipping ahead.",
         ],
       },
     ],

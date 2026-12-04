@@ -42,20 +42,4 @@ public/shots       console screenshots
 
 ## When FoxByte releases
 
-Features that are on the product's `main` but not in a release are labelled "next release". One setting controls those labels, in `src/content/release.ts`:
-
-```ts
-export const nextRelease = { version: "v2.3", date: "2026-12-20" };
-```
-
-Filling in the version and date:
-
-- removes every "next release" label;
-- switches each `byRelease(before, after)` text to its second version, so statements that stop being true change at the same moment;
-- gives the top changelog entry its version and date.
-
-Read the changelog entry against the published release notes before merging. When work for the following release starts:
-
-1. Replace each `byRelease(before, after)` call with its second text.
-2. Write the released version and date into its changelog entry and remove `unreleased`.
-3. Set both fields back to `""` and add a new entry at the top.
+The top entry in `src/content/changelog.ts` holds the work that is on the product's `main` but not yet in a release. When the release is published, give that entry its version and date, remove `unreleased`, and check it against the release notes. The next work starts a new entry above it.
