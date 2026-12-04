@@ -30,7 +30,7 @@ export const productOverview: PageContent = {
         { title: "Realtime", body: "Every insert, update and delete as it commits, from your own server.", icon: "pulse", tag: "Enterprise", href: "/product/realtime" },
         { title: "Guardrails", body: "Destructive commands blocked, deletes without a WHERE refused.", icon: "shield", href: "/product/guardrails" },
         { title: "Time travel & HA", body: "Restore to any second in the archived window, keep backups off the machine, fail over in one command.", icon: "rewind", href: "/product/time-travel" },
-        { title: "Web console", body: "Dashboard, SQL editor, data grid and the Blackbox, served by the engine itself.", icon: "db", href: "/product/console" },
+        { title: "Web console", body: "Dashboard, SQL editor, table browser and the Blackbox, served by the engine itself.", icon: "db", href: "/product/console" },
       ],
     },
     {
@@ -439,8 +439,8 @@ export const productPages: PageContent[] = [
     path: "/product/console",
     crumb: "Web console",
     meta: {
-      title: "FoxByte web console: SQL editor, data grid and the Blackbox",
-      description: "A web console served by the engine: live dashboard, SQL console with autocomplete, data grid, schema browser, Blackbox viewer, imports, realtime and API keys.",
+      title: "FoxByte web console: SQL editor, table browser and the Blackbox",
+      description: "A web console served by the engine: live dashboard, SQL console, table browser, Blackbox viewer, imports, realtime and API keys.",
     },
     hero: {
       eyebrow: "Web console",
@@ -456,8 +456,8 @@ export const productPages: PageContent[] = [
         title: "What is inside",
         items: [
           { title: "Dashboard", body: "Every branch with its state, size and connection string; create, suspend, resume and delete.", icon: "db" },
-          { title: "SQL console", body: "Run queries against any branch with autocomplete, history and rows you can expand as JSON.", icon: "pulse" },
-          { title: "Data grid and schema", body: "Browse tables, structure and indexes, and copy a table’s CREATE script.", icon: "box" },
+          { title: "SQL console", body: "Run queries against any branch and open any row as JSON. Autocomplete and query history come in the next release.", icon: "pulse" },
+          { title: "Tables and structure", body: "Browse a table’s rows, columns and indexes. The next release adds sorting, filtering and editing rows, and each object’s CREATE script.", icon: "box" },
           { title: "Blackbox and requests", body: "Filter changes by actor, table, risk and kind; branch from before any entry; review change requests.", icon: "shield" },
           { title: "Import and pipelines", body: "Bring data in from another database or a file, and run pipelines.", icon: "import" },
           { title: "API keys", body: "Make keys for people and for AI agents, and revoke them in one click.", icon: "branch" },
@@ -465,9 +465,9 @@ export const productPages: PageContent[] = [
       },
       {
         kind: "code",
-        eyebrow: "Take results with you",
-        title: "Export in the format you need",
-        body: "CSV, TSV, JSON, Markdown, INSERT statements and Excel workbooks, from the console or the CLI. Query history is kept for 90 days, never the results.",
+        eyebrow: "In the next release",
+        title: "Take results with you, in the format you need",
+        body: "CSV, TSV, JSON, Markdown, INSERT statements and Excel workbooks, from the console or the CLI. Query history keeps your SQL for 90 days, never the results.",
         lines: ["$ fox sql --format csv \"SELECT …\" > out.csv", "$ fox sql --format xlsx \"SELECT …\" > out.xlsx", "$ fox export \"SELECT …\" > all.csv", "$ fox history --search orders"],
       },
     ],

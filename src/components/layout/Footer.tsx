@@ -1,4 +1,5 @@
 import { footerColumns, site } from "@/content/site";
+import { CookieChoices } from "@/components/analytics/ConsentBanner";
 import { GitHubIcon, InstagramIcon, XIcon } from "@/components/ui/icons";
 import { Wordmark } from "@/components/ui/Mark";
 import styles from "./Footer.module.css";
@@ -45,7 +46,9 @@ export function Footer() {
           ))}
         </div>
         <div className={styles.base}>
-          <span>© {year} FoxByte</span>
+          <span>
+            © {year} FoxByte · <CookieChoices className={styles.choices} />
+          </span>
           <span>AGPL-3.0 core · Apache-2.0 clients · Enterprise source-available</span>
         </div>
       </div>
