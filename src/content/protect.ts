@@ -1,22 +1,13 @@
 import type { Link, PageContent } from "./types";
-import { byRelease } from "./release";
 
 const talk: Link = { label: "Talk to us", href: "/contact?topic=enterprise#contact-form" };
 
-const ctas: Link[] = byRelease(
-  [
-    { ...talk, primary: true },
-    { label: "All of the next release", href: "/changelog" },
-  ],
-  [{ label: "Install FoxByte", href: "/download", primary: true }, talk],
-);
+const ctas: Link[] = [{ label: "Install FoxByte", href: "/download", primary: true }, talk];
 
 const cta = {
   title: "Start with the database you have.",
-  lede: byRelease("This page describes the next release. Branching, the Blackbox and guardrails install today, and fox update brings the rest when it ships.", "Install FoxByte on your own machine and import a copy of the Postgres you already run."),
+  lede: "Install FoxByte on your own machine and import a copy of the Postgres you already run.",
 };
-
-const commands = (after: string) => byRelease("In the next release", after);
 
 export const protectPages: PageContent[] = [
   {
@@ -26,14 +17,11 @@ export const protectPages: PageContent[] = [
     cta,
     meta: {
       title: "Find and mask personal data in PostgreSQL",
-      description: byRelease(
-        "Coming in the next FoxByte release: find personal data in your Postgres tables, mask it for the accounts that don’t need it, and keep Aadhaar numbers in a vault, on your own machines.",
-        "Find personal data in your Postgres tables, mask it for the accounts that don’t need it, and keep Aadhaar numbers in a vault, on your own machines.",
-      ),
+      description: "Find personal data in your Postgres tables, mask it for the accounts that don’t need it, and keep Aadhaar numbers in a vault, on your own machines.",
     },
     hero: {
       eyebrow: "Personal data",
-      tag: byRelease("Next release · Enterprise", "Enterprise"),
+      tag: "Enterprise",
       title: "Know where personal data is. Choose who sees it.",
       lede: "FoxByte finds the personal data in your tables, masks it for the accounts that don’t need it, and can move Aadhaar numbers out of your tables altogether. Nothing leaves your machines to do it.",
       ctas,
@@ -88,7 +76,7 @@ export const protectPages: PageContent[] = [
       },
       {
         kind: "code",
-        eyebrow: commands("The CLI"),
+        eyebrow: "The CLI",
         title: "From scan to masked branch",
         body: "The web console does the same.",
         lines: ["$ fox pii scan", "$ fox pii mark 12 confirm", "$ fox mask setup", "$ fox mask rule customers.phone partial", "$ fox mask account support@example.com", "$ fox branch create qa --masked"],
@@ -111,6 +99,7 @@ export const protectPages: PageContent[] = [
         items: [
           { q: "Does this help with the DPDP Act and the GDPR?", a: "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations. It does not make you compliant on its own." },
           { q: "What happens to my masks if the licence lapses?", a: "They keep working in every edition. You cannot add new ones until the licence is renewed, and no masked value is revealed." },
+          { q: "What about embeddings built from personal data?", a: "A scan finds vector columns and suggests the text each was built from, and a person confirms it. From then on the embedding is hidden wherever that text is masked, and erased with it. The same works for chunks, summaries and caches." },
           { q: "Does the data go anywhere to be scanned?", a: "No. The scan runs on your machine, uses built-in rules rather than an AI model, and keeps no values." },
         ],
       },
@@ -128,14 +117,10 @@ export const protectPages: PageContent[] = [
     cta,
     meta: {
       title: "Passkeys, single sign-on and access reviews for PostgreSQL",
-      description: byRelease(
-        "Coming in the next FoxByte release: passkeys and authenticator apps in every edition, with single sign-on, directory checks and access reviews in Enterprise.",
-        "Passkeys and authenticator apps in every edition, with single sign-on, directory checks and access reviews in Enterprise, for PostgreSQL you run yourself.",
-      ),
+      description: "Passkeys and authenticator apps in every edition, with single sign-on, directory checks and access reviews in Enterprise, for PostgreSQL you run yourself.",
     },
     hero: {
       eyebrow: "Sign-in and access",
-      tag: byRelease("Next release", undefined),
       title: "Let the right people in, and know what they can reach",
       lede: "Everyone gets a second factor, whatever the edition. Enterprise adds your company’s own sign-in, and a review that shows what each person and key can reach.",
       ctas,
@@ -177,7 +162,7 @@ export const protectPages: PageContent[] = [
       },
       {
         kind: "code",
-        eyebrow: commands("The CLI"),
+        eyebrow: "The CLI",
         title: "Set it up from the terminal",
         body: "The web console does the same.",
         lines: ["$ fox mfa policy everyone --reason \"company policy\"", "$ fox access write grant priya@example.com", "$ fox access review", "$ fox access campaign start --name \"Q1 review\""],
@@ -206,14 +191,10 @@ export const protectPages: PageContent[] = [
     cta,
     meta: {
       title: "PostgreSQL audit logging and hardening checks",
-      description: byRelease(
-        "Coming in the next FoxByte release: a hash-chained log of who changed and read the tables you mark, forwarded to your SIEM, and a report on how well Postgres is secured.",
-        "A hash-chained log of who changed and read the tables you mark, forwarded to your SIEM, and a report on how well Postgres is secured.",
-      ),
+      description: "A hash-chained log of who changed and read the tables you mark, forwarded to your SIEM, and a report on how well Postgres is secured.",
     },
     hero: {
       eyebrow: "Audit and hardening",
-      tag: byRelease("Next release", undefined),
       title: "Who touched which table, and how well it is locked down",
       lede: "The audit log records who changed or read the tables you choose, without keeping the data itself. The hardening report checks how Postgres is set up and tells you what to fix.",
       ctas,
@@ -232,7 +213,7 @@ export const protectPages: PageContent[] = [
           ["What SQL did I run last week?", "Query history, which keeps the SQL and never the results"],
           ["Who last changed this row?", "Row tracking, for the tables you choose"],
         ],
-        note: byRelease("The Blackbox and the security log are in FoxByte today. The other three come in the next release. All five are in every edition.", "All five are in every edition."),
+        note: "All five are in every edition.",
       },
       {
         kind: "grid",
@@ -262,7 +243,7 @@ export const protectPages: PageContent[] = [
       },
       {
         kind: "code",
-        eyebrow: commands("The CLI"),
+        eyebrow: "The CLI",
         title: "Turn it on, mark a table, check the result",
         body: "Turning the audit log on restarts main, so connections drop for a few seconds.",
         lines: ["$ fox audit-log setup", "$ fox audit-log table customers --reads", "$ fox audit-log show --table customers", "$ fox audit-log verify", "$ fox hardening --failed"],

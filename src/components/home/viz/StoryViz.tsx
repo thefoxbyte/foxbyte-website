@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, animate } from "motion/react";
 import * as m from "motion/react-m";
 import { ledgerEntries } from "@/content/home";
-import { byRelease } from "@/content/release";
 import { useTick } from "@/lib/hooks";
 import styles from "./Viz.module.css";
 
@@ -241,7 +240,7 @@ export function RefuseViz() {
       <div className={styles.cap}>
         {stopped ? <span style={{ color: "#ff7b66" }}>✗ refused at row 101 · nothing deleted</span> : <span>counting…</span>}
         <span>
-          <b>14.5 ms</b> on a million-row table, 4-vCPU test VM{byRelease(" · next release", "")}
+          <b>14.5 ms</b> on a million-row table, 4-vCPU test VM
         </span>
       </div>
     </div>
