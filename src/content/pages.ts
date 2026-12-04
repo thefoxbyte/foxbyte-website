@@ -179,7 +179,8 @@ export const pricingPage: PageContent = {
       rows: [
         ["Branching, gateway, backups, point-in-time restore", "Yes", "Yes"],
         ["Blackbox: the hash-chained record of every schema change", "Yes", "Yes"],
-        ["Agent guardrails: TRUNCATE blocked, row limits, no DELETE without WHERE", "Yes", "Yes"],
+        ["Agent guardrails: TRUNCATE blocked, no DELETE or UPDATE without a WHERE", "Yes", "Yes"],
+        ["Row limits for agents (next release)", "Yes", "Yes"],
         ["Imports from Postgres, MySQL, MariaDB, MongoDB and files", "Yes", "Yes"],
         ["Checking anchors: fox blackbox integrity, fox-verify", "Yes", "Yes"],
         ["The security log and its anchors", "Yes", "Yes"],
@@ -391,9 +392,9 @@ export const docsPage: PageContent = {
     {
       kind: "code",
       eyebrow: "Quickstart",
-      title: "From nothing to a branch in four commands",
+      title: "From nothing to a branch in a few commands",
       body: "After setup the console opens by itself with a one-time setup token in the link. main already has three small sample tables, so there is something to branch straight away. On Windows, install with PowerShell; the full walk-through is in the quickstart.",
-      lines: [`$ ${site.install}`, "$ fox setup", "# on Linux: sudo fox start instead of fox setup", "$ fox branch create qa", "$ psql \"postgresql://dbadmin:<API_KEY>@localhost:6432/qa?sslmode=require\""],
+      lines: [`$ ${site.install}`, "# on Linux, install ZFS and Docker first, then run sudo fox start", "$ fox branch create qa", "$ psql \"postgresql://dbadmin:<API_KEY>@localhost:6432/qa?sslmode=require\""],
     },
     {
       kind: "grid",
@@ -602,9 +603,9 @@ export const dataPrivacyPage: PageContent = {
       title: "Records about people, and how long they last",
       body: [
         "The Blackbox records every schema change with who made it, the tool and the full statement. The security log records who came in and what they were refused. Both are append-only on purpose, so plan for that: keep personal data out of schema statements.",
-        "Query history keeps the SQL each person ran, never the results, for 90 days by default. fox history retention changes how long, and each person sees only their own.",
+        "The next release adds query history: the SQL each person ran, never the results, kept for 90 days by default. Each person sees only their own.",
       ],
-      bullets: ["Blackbox: schema changes, who, which tool", "Security log: sign-ins, keys, grants, refusals", "Query history: SQL text only, 90 days by default"],
+      bullets: ["Blackbox: schema changes, who, which tool", "Security log: sign-ins, keys, grants, refusals", "Next release, query history: SQL text only, 90 days by default"],
       visual: "record",
       reverse: true,
     },
@@ -634,7 +635,7 @@ export const dataPrivacyPage: PageContent = {
         { q: "Does FoxByte work without the internet?", a: "Yes, once installed. Installing and updating need GitHub, but the database, branches, the Blackbox and the console all run offline. The update check gives up quietly and the console falls back to system fonts." },
         { q: "Where are accounts and keys kept?", a: "In a small accounts database on the machine that runs FoxByte. Passwords are bcrypt hashes, keys and session tokens are SHA-256 hashes, and none of it leaves the machine." },
         { q: "Does FoxByte make me compliant with GDPR or India’s DPDP Act?", a: "Not by itself. It helps: data stays where you put it, access is per person, and the Blackbox and security log give you evidence of who changed what. Whether that meets your obligations is a question for your counsel." },
-        { q: "What does this website collect?", a: "Page views go to Google Analytics 4, which sets a cookie so it can tell return visits apart. There is no advertising. The website privacy page lists that tag and the few preferences kept in your browser." },
+        { q: "What does this website collect?", a: "Page views, through Google Analytics 4, and only if you accept its cookies. There is no advertising. The website privacy page covers that and the few preferences kept in your browser." },
       ],
     },
   ],
@@ -751,8 +752,8 @@ export const supportPage: PageContent = {
       title: "Where it runs",
       head: ["System", "Supported", "How the engine runs"],
       rows: [
-        ["macOS", "Apple silicon and Intel", "In a Linux VM that fox setup creates with Lima (brew install lima first)"],
-        ["Linux", "arm64 and amd64, run with sudo", "Directly, with ZFS and Docker set up on first start"],
+        ["macOS", "Apple silicon and Intel", "In a Linux VM that fox setup creates with Lima, which the installer adds if it is missing"],
+        ["Linux", "arm64 and amd64, run with sudo", "Directly, on ZFS and Docker, which you install first"],
         ["Windows", "Windows 10 21H2 or later, or Windows 11, with virtualisation on", "In a dedicated WSL2 distro that keeps branches on btrfs"],
       ],
       note: "The first setup downloads the engine and, on macOS and Windows, a Linux image: a few minutes, once.",

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Install FoxByte on macOS, Linux or Windows",
-  description: "One command installs the fox CLI; a second brings up PostgreSQL 18, branching, the Blackbox and the web console on your own machine.",
+  description: "Install PostgreSQL 18 with branching, the Blackbox and a web console on your own machine, from the terminal, in a few minutes.",
   path: "/download",
 });
 
@@ -19,8 +19,8 @@ const blocks: Block[] = [
     title: "What you need",
     lede: "The first setup takes a few minutes while it downloads the engine and, on macOS and Windows, a Linux image. Offline and air-gapped installs aren’t supported yet: the installer fetches the CLI from GitHub releases and the engine images from GHCR.",
     items: [
-      { title: "macOS", body: "Apple silicon or Intel. Lima runs the local Linux VM (brew install lima); Docker and ZFS are set up inside it for you.", icon: "db" },
-      { title: "Linux", body: "arm64 or amd64, run with sudo. ZFS and Docker are provisioned the first time the engine starts.", icon: "box" },
+      { title: "macOS", body: "Apple silicon or Intel. On macOS 13 or later the installer adds Lima, which runs a local Linux VM; Docker and ZFS are set up inside it for you.", icon: "db" },
+      { title: "Linux", body: "arm64 or amd64, run with sudo. Install ZFS and Docker first: fox start checks for them but does not install them.", icon: "box" },
       { title: "Windows", body: "Windows 10 21H2 or later, or Windows 11, with virtualisation enabled. WSL is installed if it is missing, with a dedicated distro on btrfs.", icon: "pulse" },
     ],
   },
@@ -82,7 +82,7 @@ export default function DownloadPage() {
         hero={{
           eyebrow: "Download",
           title: "Install FoxByte",
-          lede: "One command installs the fox CLI. A second brings up PostgreSQL 18, branching, the Blackbox and the console, in a few minutes the first time. Day to day, everything is a fox command on every system.",
+          lede: "One command installs FoxByte on macOS and Windows; Linux needs ZFS and Docker first. The first run takes a few minutes and brings up PostgreSQL 18, branching, the Blackbox and the console. Day to day, everything is a fox command on every system.",
         }}
         trail={[{ label: "Download", href: "/download" }]}
       />

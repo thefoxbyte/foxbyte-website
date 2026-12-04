@@ -45,8 +45,8 @@ export const legalDocs: LegalDoc[] = [
   {
     slug: "privacy",
     title: "Website privacy",
-    description: "What this website stores in your browser and what it sends anywhere: page views to Google Analytics, and a few preferences that stay on your device.",
-    updated: "2026-12-02",
+    description: "What this website stores in your browser and what it sends anywhere: page views to Google Analytics if you agree, and a few preferences that stay on your device.",
+    updated: "2026-12-04",
     sections: [
       {
         paragraphs: ["This page covers the FoxByte website only. FoxByte the database runs on your own machines and does not send your data to us; how it protects your data is on the data privacy page at /privacy."],
@@ -54,7 +54,8 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: "Analytics",
         paragraphs: [
-          "The website counts page views with Google Analytics 4. One tag loads with each page and sends the page you view to Google, including when you move to another page without a full reload. Google sets a cookie in your browser, named _ga, so it can tell a return visit from a new one.",
+          "The website counts page views with Google Analytics 4, only if you agree. Until you choose Accept, nothing is loaded from Google and no analytics cookie is set. If you accept, the pages you view are sent to Google, which sets cookies whose names start with _ga so it can tell a return visit from a new one.",
+          "You can change your mind at any time with Cookie choices at the bottom of every page. That stops the counting and deletes those cookies.",
           "There is no advertising. Fonts and images are served from this site.",
         ],
       },
@@ -64,6 +65,7 @@ export const legalDocs: LegalDoc[] = [
         bullets: [
           "fox-theme: whether you chose light or dark mode.",
           "foxbot-hidden: whether you hid FoxBot.",
+          "fox-analytics: whether you accepted or declined analytics.",
           "fox-intro-at: when the opening animation last played on the home page, so it plays there at most once every 12 hours.",
         ],
       },
