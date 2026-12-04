@@ -59,7 +59,7 @@ export const protectPages: PageContent[] = [
           "fox branch create qa --masked makes a copy that stays closed while its marked columns are overwritten with their masks. A scan then checks the result, and the branch opens only if it passes.",
           "So a tester or an AI agent works on realistic tables without the personal data you marked. A masked account’s agents always get masked branches.",
         ],
-        bullets: ["A failed run leaves the branch closed.", "The branch’s own Blackbox starts empty, so old statements bring no values with them.", "One account can be shown real values on one branch, with every read audited."],
+        bullets: ["A failed run leaves the branch closed.", "The branch’s own Blackbox starts empty, so old statements bring no values with them.", "One account can be shown real values on one branch, with every read in the audit log when it is on."],
         visual: "branch",
         reverse: true,
       },
@@ -72,6 +72,19 @@ export const protectPages: PageContent[] = [
           { title: "Find what is exposed", body: "A report of where Aadhaar numbers sit in your tables, and in query history and logs if you ask, showing only the last four digits.", icon: "db" },
           { title: "Move it safely", body: "Rehearse the move on a branch first. Main then moves the same way, with the same reference keys.", icon: "branch" },
           { title: "Read with a reason", body: "Reading a number back needs a grant, with a limit per hour. The log keeps who and why, never the number.", icon: "shield" },
+        ],
+      },
+      {
+        kind: "grid",
+        eyebrow: "Requests and records · Enterprise",
+        title: "Answer a person, and keep the record",
+        items: [
+          { title: "Find one person", body: "fox subject find says which tables and columns on main and every running branch hold an email, phone or ID number, and in how many rows. It never prints a value.", icon: "db" },
+          { title: "Access and correction", body: "Hand a person their rows as JSON or CSV, or correct them, on main and every branch.", icon: "import" },
+          { title: "Erasure", body: "An erasure request removes a person from main and every branch, and lists the branches to remake.", icon: "shield" },
+          { title: "Restriction", body: "Hide a person’s rows from every SQL session, table owners included, until the restriction is lifted.", icon: "box" },
+          { title: "Retention", body: "Rows past the period you set are erased from the tables an admin arms, 48 hours after a signed notice to your webhook.", icon: "rewind" },
+          { title: "Records", body: "The DPDP inventory, the GDPR’s Article 30 record of processing and a breach register that tracks each law’s deadlines.", icon: "pulse" },
         ],
       },
       {
@@ -97,7 +110,7 @@ export const protectPages: PageContent[] = [
         kind: "faq",
         title: "Questions about personal data",
         items: [
-          { q: "Does this help with the DPDP Act and the GDPR?", a: "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations. It does not make you compliant on its own." },
+          { q: "Does this help with the DPDP Act and the GDPR?", a: "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations. It supplies the records and controls; meeting each law is still your process and your lawyers’ call." },
           { q: "What happens to my masks if the licence lapses?", a: "They keep working in every edition. You cannot add new ones until the licence is renewed, and no masked value is revealed." },
           { q: "What about embeddings built from personal data?", a: "A scan finds vector columns and suggests the text each was built from, and a person confirms it. From then on the embedding is hidden wherever that text is masked, and erased with it. The same works for chunks, summaries and caches." },
           { q: "Does the data go anywhere to be scanned?", a: "No. The scan runs on your machine, uses built-in rules rather than an AI model, and keeps no values." },
@@ -116,7 +129,7 @@ export const protectPages: PageContent[] = [
     crumb: "Sign-in and access",
     cta,
     meta: {
-      title: "Passkeys, single sign-on and access reviews for PostgreSQL",
+      title: "Passkeys, SSO and access reviews for PostgreSQL",
       description: "Passkeys and authenticator apps in every edition, with single sign-on, directory checks and access reviews in Enterprise, for PostgreSQL you run yourself.",
     },
     hero: {

@@ -7,8 +7,8 @@ export const auditLogPage: PageContent = {
   path: "/postgres-audit-log",
   crumb: "Postgres audit log",
   meta: {
-    title: "A tamper-evident audit log for PostgreSQL schema changes",
-    description: "Record every PostgreSQL schema and privilege change with the login that made it, person or AI agent, in a hash-chained log with signed anchors. How it compares with pgAudit and audit tables built on event triggers.",
+    title: "Tamper-evident schema audit log for PostgreSQL",
+    description: "Record every PostgreSQL schema and privilege change with the login that made it, person or AI agent, in a hash-chained log. How it compares with pgAudit.",
   },
   hero: {
     eyebrow: "Postgres audit log",
@@ -26,9 +26,9 @@ export const auditLogPage: PageContent = {
       rows: [
         ["Where the record lives", "The PostgreSQL server log", "A table you design", "An append-only table in the database"],
         ["Shows an edit made afterwards", "No", "Only if you build it", "Yes: every entry is hash-chained to the one before"],
-        ["Proof against a superuser", "No", "No", "Signed anchors kept off the machine (Enterprise)"],
+        ["Shows a superuser’s rewrite", "No", "No", "Signed anchors kept off the machine (Enterprise)"],
         ["Who made the change", "The database role", "Whatever you capture", "The login role, person or agent, and the tool the client reported"],
-        ["Stops a destructive change", "No", "If you write it", "DROP and TRUNCATE blocked by policy, with the attempt recorded"],
+        ["Stops a destructive change", "No", "If you write it", "DROP TABLE, DROP SCHEMA and TRUNCATE blocked by policy, with the attempt recorded"],
         ["A way back", "No", "No", "A branch of main as it was just before any entry"],
         ["Reads and data writes", "Yes, when configured", "If you write it", "No reads; TRUNCATE by anyone, and agents’ UPDATE and DELETE"],
       ],
@@ -55,7 +55,7 @@ export const auditLogPage: PageContent = {
       kind: "faq",
       title: "Questions about auditing Postgres",
       items: [
-        { q: "Does it slow Postgres down?", a: "A schema change writes one entry in the same transaction. People’s reads and data writes are not recorded, so they pay nothing; an agent’s UPDATE or DELETE adds one entry per statement." },
+        { q: "Does it slow Postgres down?", a: "A schema change writes one entry in the same transaction. People’s reads and data writes are not recorded, though their bulk writes cost a little more because of the counter that stops an agent’s mass delete. An agent’s UPDATE or DELETE adds one entry per statement." },
         { q: "Can a superuser hide a change?", a: "A superuser can stop the event triggers that write the record. Signed anchors kept off the machine prove that recorded history was not rewritten, and a scan every five minutes records changes the triggers missed." },
         { q: "Is it free?", a: "Recording, verifying and the independent verifier are free in every edition. Writing signed anchors on a schedule is part of Enterprise." },
         { q: "Can I use it with my existing database?", a: "Bring the database over with fox import, from PostgreSQL, MySQL, MariaDB, MongoDB or files. Every schema change from then on is recorded." },
@@ -75,8 +75,8 @@ export const branchingGuidePage: PageContent = {
   path: "/postgres-branching",
   crumb: "Postgres branching",
   meta: {
-    title: "Self-hosted Postgres branching: a full copy of your database in seconds",
-    description: "Branch a PostgreSQL database on your own servers: complete, writable copies made with copy-on-write storage, one connection string each, asleep when idle. How it works and what it costs.",
+    title: "Self-hosted Postgres branching in seconds",
+    description: "Branch a PostgreSQL database on your own servers: complete, writable copy-on-write copies, one connection string each, asleep when idle.",
   },
   hero: {
     eyebrow: "Postgres branching",
@@ -100,7 +100,7 @@ export const branchingGuidePage: PageContent = {
       kind: "code",
       eyebrow: "Day to day",
       title: "Make it, use it, throw it away",
-      body: "Branch main, or another branch, connect with the branch’s name as the database, reset it to its parent when you want a clean copy, and delete it when you are done. A branch nobody uses is suspended, and wakes on the next connection.",
+      body: "Branch main, or another branch, connect with the branch’s name as the database, reset it to main, or to the branch you name, when you want a clean copy, and delete it when you are done. A branch nobody uses is suspended, and wakes on the next connection.",
       lines: ["$ fox branch create qa", "$ psql \"postgresql://dbadmin:<API_KEY>@localhost:6432/qa?sslmode=require\"", "$ fox branch reset qa", "$ fox branch delete qa"],
     },
     {
@@ -120,7 +120,7 @@ export const branchingGuidePage: PageContent = {
       items: [
         { q: "Does a bigger database take longer to branch?", a: "Making a branch copies no data, so it does not grow with the database. What grows is the disk each branch uses as it changes." },
         { q: "Are branches isolated from each other?", a: "Yes. Each runs its own PostgreSQL, and other people’s branches are not listed and answer “not found”, through the gateway too." },
-        { q: "Can I branch from the past?", a: "On main, yes: from just before any Blackbox entry, or by restoring to any second in the archived window." },
+        { q: "Can I branch from the past?", a: "On main, yes: from just before any Blackbox entry, or by restoring any second in the archived window into a separate copy." },
         { q: "Can AI agents get their own branch?", a: "Yes. The Agent Branch API and fox mcp hand each agent its own branch and a key that opens nothing else." },
       ],
     },
@@ -133,55 +133,5 @@ export const branchingGuidePage: PageContent = {
   cta: { title: "Spin up a branch in seconds.", lede: "Install FoxByte in a few minutes, then fox branch create." },
 };
 
-export const compareDatabaseLabPage: PageContent = {
-  slug: "compare-database-lab",
-  path: "/compare/database-lab",
-  crumb: "FoxByte vs Database Lab",
-  meta: {
-    title: "FoxByte vs Database Lab Engine: self-hosted Postgres clones compared",
-    description: "Database Lab Engine and FoxByte both make copy-on-write clones of PostgreSQL on your own servers. Where they differ: what each is for, licences, a tamper-evident record and guardrails for agents.",
-  },
-  hero: {
-    eyebrow: "Compare",
-    title: "FoxByte and Database Lab Engine",
-    lede: "Both make thin, copy-on-write clones of PostgreSQL on your own servers, and the idea of a clone as a database is Database Lab’s. Database Lab gives you copies of a database that runs elsewhere; FoxByte is the database, with a record of every change and guardrails around it.",
-    ctas: [install, { label: "Why FoxByte", href: "/why-foxbyte" }],
-    visual: "branch",
-  },
-  blocks: [
-    {
-      kind: "table",
-      eyebrow: "Side by side",
-      title: "Where they differ",
-      head: ["", "FoxByte", "Database Lab Engine"],
-      rows: [
-        ["Copy-on-write clones", "Yes, on ZFS or btrfs", "Yes, on ZFS or LVM; about 10 s for 1 TiB, by its own figure"],
-        ["What it is for", "The database your app runs on, with branches of it", "Clones of an existing database, for development and testing"],
-        ["Licence", "AGPL-3.0, with a commercial Enterprise edition", "Apache-2.0 Community Edition"],
-        ["Tamper-evident record of schema changes", "Yes: a hash chain, and signed anchors in Enterprise", "Not documented"],
-        ["Guardrails for agents", "DROP and TRUNCATE blocked, DML without WHERE refused", "Not documented; clones are isolated"],
-        ["MCP for agents", "fox mcp: branches, SQL, the record", "PostgresAI’s MCP covers issues and reports, not clones"],
-      ],
-      note: "Database Lab facts from its own documentation and README, read on 22 October 2026. Tell us if one is out of date.",
-    },
-    {
-      kind: "grid",
-      eyebrow: "Choosing",
-      title: "Which one fits",
-      columns: 2,
-      items: [
-        { title: "Choose Database Lab when", body: "Your production database runs elsewhere and stays there, and you want fast clones of it for development, testing and checking queries, under Apache-2.0." },
-        { title: "Choose FoxByte when", body: "You want the database itself to keep a provable record of every schema change, stop destructive SQL from people and agents, and give everyone a branch." },
-      ],
-    },
-  ],
-  related: [
-    { label: "Why FoxByte", href: "/why-foxbyte" },
-    { label: "Postgres branching", href: "/postgres-branching" },
-    { label: "Blackbox", href: "/product/blackbox" },
-  ],
-  cta: { title: "See the difference on your own data.", lede: "Install FoxByte in a few minutes and branch your database." },
-};
-
-export const guidePages = [auditLogPage, branchingGuidePage, compareDatabaseLabPage];
+export const guidePages = [auditLogPage, branchingGuidePage];
 export const guideLinks = guidePages.map((p) => ({ label: p.crumb, href: p.path }));

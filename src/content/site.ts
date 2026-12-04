@@ -4,10 +4,10 @@ export const site = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  title: "FoxByte: every schema change on record, on PostgreSQL you run yourself",
+  title: "FoxByte: every Postgres schema change, on the record",
   shortTitle: "FoxByte",
   description:
-    "FoxByte is PostgreSQL on your own servers, with a Blackbox that records every schema change, a realtime feed of every row, one-command migrations and instant copies where people and AI work without touching main.",
+    "FoxByte is PostgreSQL on your own servers: a Blackbox that records every schema change, instant copies for people and AI, and a live feed of every row.",
   tagline: "Every schema change, on the record.",
   github: "https://github.com/thefoxbyte/foxbyte",
   x: "https://x.com/getfoxbyte",
@@ -84,7 +84,6 @@ export const footerColumns = [
     links: [
       { label: "Postgres audit log", href: "/postgres-audit-log" },
       { label: "Postgres branching", href: "/postgres-branching" },
-      { label: "FoxByte vs Database Lab", href: "/compare/database-lab" },
     ],
   },
   {

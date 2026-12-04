@@ -297,7 +297,7 @@ export function AnchorViz() {
             </m.span>
           )}
         </AnimatePresence>
-        <span>proof even against a superuser</span>
+        <span>a superuser’s rewrite still shows</span>
       </div>
     </div>
   );

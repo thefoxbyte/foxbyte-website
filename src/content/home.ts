@@ -2,7 +2,7 @@
 export const heroScript = [
   { cmd: "fox branch create ai-sandbox", out: "✓ full copy of main · ready · main untouched", tone: "ok" },
   { cmd: "psql …/ai-sandbox -c \"ALTER TABLE users ADD plan text\"", out: "ALTER TABLE · recorded in the Blackbox", tone: "ok" },
-  { cmd: "psql …/ai-sandbox -c \"DROP TABLE invoices\"", out: "✗ blocked by policy · BBX01 · recorded", tone: "bad" },
+  { cmd: "psql …/ai-sandbox -c \"DROP TABLE invoices\"", out: "✗ blocked by policy · 42501 · recorded", tone: "bad" },
   { cmd: "fox blackbox verify ai-sandbox", out: "✓ chain intact · 2 entries on record", tone: "ok" },
 ] as const;
 
@@ -70,9 +70,9 @@ export const ledgerEntries = [
 
 export const agentCode = {
   MCP: '{\n  "mcpServers": {\n    "foxbyte": {\n      "command": "fox",\n      "args": ["mcp"],\n      "env": { "FOX_API_KEY": "key_…" }\n    }\n  }\n}',
-  HTTP: '$ fox serve --addr :8088\n$ curl -H "Authorization: Bearer $FOX_KEY" \\\n    -X POST https://localhost:8088/agents/alice/branch\n\n# a connection string that opens this one branch only\n{ "dsn": "postgresql://agent-alice:key_…@localhost:6432/agent-alice" }',
+  HTTP: '$ curl -k -H "Authorization: Bearer $FOX_KEY" \\\n    -X POST https://localhost:8088/agents/alice/branch\n\n# a connection string that opens this one branch only\n{ "dsn": "postgresql://agent-alice:key_…@localhost:6432/agent-alice" }',
   Python:
-    'from foxbyte import FoxByte\n\ndb = FoxByte(api_key="key_…")\ndb.create_branch("ai-sandbox")\nprint(db.query("ai-sandbox", "select count(*) from users"))\nprint(db.verify_blackbox("ai-sandbox"))',
+    'from foxbyte import FoxByte\n\ndb = FoxByte(api_key="key_…", verify_tls=False)\ndb.create_branch("ai-sandbox")\nprint(db.query("ai-sandbox", "select count(*) from users"))\nprint(db.verify_blackbox("ai-sandbox"))',
 } as const;
 
 export const shots = [
@@ -98,8 +98,9 @@ export const editions = {
     "Signed Blackbox anchors on a schedule",
     "Your own policy rules and impact analysis",
     "Change requests from a branch to main",
-    "Compliance export bundle",
-    "Masking, a vault and single sign-on",
+    "Compliance export, access reviews and hardening fixes",
+    "Finding and masking personal data, and a vault",
+    "DPDP and GDPR tools, and single sign-on",
   ],
 } as const;
 
@@ -114,7 +115,7 @@ export const faqs = [
   },
   {
     q: "Does FoxByte help with the DPDP Act and the GDPR?",
-    a: "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. Enterprise adds tools to find, mask and erase personal data. No product makes you compliant on its own.",
+    a: "Yes. FoxByte helps you meet your DPDP Act and GDPR obligations: your data stays on your own machines, each person has their own login, and the Blackbox records who changed the schema. Enterprise adds tools to find, mask and erase personal data. Meeting each law is still your process and your lawyers’ call.",
   },
   {
     q: "Is this a new database I have to learn?",
@@ -122,11 +123,11 @@ export const faqs = [
   },
   {
     q: "How hard is it to move my existing database?",
-    a: "One command. fox import brings in PostgreSQL, MySQL, MariaDB, MongoDB or files, each into its own branch. For a live system, keep it in sync and cut over when you’re ready.",
+    a: "One command. fox import brings in PostgreSQL, MySQL, MariaDB, MongoDB or files, each into its own branch. For a live PostgreSQL database, keep it in sync and cut over when you’re ready.",
   },
   {
     q: "Can AI agents damage my data?",
-    a: "They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused, and anything past 100 rows of a table is stopped. An agent can propose changes, but only a person can approve them.",
+    a: "Give an agent a branch key and it works on its own copy, never on main. DROP TABLE, DROP SCHEMA and TRUNCATE are blocked by policy, an agent’s deletes and updates without a WHERE are refused, and anything past 100 rows of a table is stopped. On a new install main is read-only to everyone but admins and the accounts they choose, and with Enterprise an agent’s change request needs a person to approve it.",
   },
   {
     q: "Will using FoxByte make my app open source?",
@@ -143,9 +144,9 @@ export const botPackets: Record<string, { packets: readonly string[]; mood?: Bot
   s0: { packets: ["branch qa · ready", "replica of main ✓"], mood: "replica" },
   s1: { packets: ["blackbox +1 · chain ✓"] },
   s2: { packets: ["UPDATE orders 1042 → shipped", "INSERT orders 1046", "UPDATE orders 1043 → paid"], mood: "stream" },
-  s3: { packets: ["✗ BBX01 · DELETE without WHERE refused"], mood: "alert", bad: true },
+  s3: { packets: ["✗ 42501 · DELETE without WHERE refused"], mood: "alert", bad: true },
   data: { packets: ["import mysql://…/shop ✓", "48 tables → branch shop"] },
-  agents: { packets: ["agent key · 1 branch only"] },
+  agents: { packets: ["branch key · 1 branch only"] },
   features: { packets: ["standby · streaming", "failover drill ✓"] },
   pricing: { packets: ["edition · standard ✓"] },
   faq: { packets: ["GET /docs → 200"] },
@@ -154,13 +155,13 @@ export const botPackets: Record<string, { packets: readonly string[]; mood?: Bot
   "/product/branching": { packets: ["branch qa · ready", "replica of main ✓"], mood: "replica" },
   "/product/blackbox": { packets: ["blackbox verify · chain ✓"] },
   "/product/realtime": { packets: ["UPDATE orders 1042 → shipped", "INSERT orders 1046"], mood: "stream" },
-  "/product/guardrails": { packets: ["✗ BBX01 · DELETE without WHERE refused"], mood: "alert", bad: true },
+  "/product/guardrails": { packets: ["✗ 42501 · DELETE without WHERE refused"], mood: "alert", bad: true },
   "/product/time-travel": { packets: ["restore --to 14:07:32 ✓"] },
   "/product/console": { packets: ["GET :8080 → 200"] },
   "/product/personal-data": { packets: ["customers.phone → masked", "values kept · none"], mood: "armour" },
   "/product/access": { packets: ["passkey ✓ · signed in"], mood: "armour" },
   "/product/audit": { packets: ["audit-log verify · chain ✓"] },
-  "/ai-agents": { packets: ["agent key · 1 branch only"] },
+  "/ai-agents": { packets: ["branch key · 1 branch only"] },
   "/use-cases": { packets: ["branch pr-1482 · ready"], mood: "replica" },
   "/pricing": { packets: ["edition · standard ✓"] },
   "/security": { packets: ["TLS ✓ · loopback only"] },

@@ -77,7 +77,7 @@ export const productPages: PageContent[] = [
     crumb: "Branching",
     meta: {
       title: "Instant Postgres branching",
-      description: "Copy-on-write branches of your whole PostgreSQL database: isolated, created in seconds because nothing is copied until it changes, suspended when idle and woken on the next connection.",
+      description: "Copy-on-write branches of your whole PostgreSQL database: isolated, made in seconds, suspended when idle and woken on the next connection.",
     },
     hero: {
       eyebrow: "Branching",
@@ -106,7 +106,7 @@ export const productPages: PageContent[] = [
         columns: 4,
         items: [
           { title: "Create", body: "A complete copy of main in seconds, with its own connection string." },
-          { title: "Reset", body: "Throw away a branch’s changes and start again from its parent." },
+          { title: "Reset", body: "Throw away a branch’s changes and start again from main, or from the branch you name with --from." },
           { title: "Diff", body: "See the schema changes that separate two branches, straight from the Blackbox." },
           { title: "Suspend", body: "Stop a branch and keep its data; the next connection wakes it." },
         ],
@@ -115,7 +115,7 @@ export const productPages: PageContent[] = [
         kind: "code",
         eyebrow: "The CLI",
         title: "The whole workflow in six commands",
-        body: "Every command also exists in the web console and the REST API.",
+        body: "Most of them are in the web console and the REST API too; reset is in the CLI.",
         lines: ["$ fox branch create qa", "$ fox connect qa", "$ fox branch diff main qa", "$ fox branch reset qa", "$ fox branch suspend qa", "$ fox branch delete qa"],
       },
       {
@@ -125,7 +125,7 @@ export const productPages: PageContent[] = [
         items: [
           { title: "A database per pull request", body: "Branch main for each PR, point the preview at it, delete it on merge.", icon: "branch" },
           { title: "Migration rehearsal", body: "Run the risky migration on a full-size copy first, and read what it changed.", icon: "pipe" },
-          { title: "A sandbox per agent", body: "Each AI agent gets its own copy and a key that opens only that copy.", icon: "shield" },
+          { title: "A sandbox per agent", body: "An agent can get its own copy and a branch key that opens only that copy.", icon: "shield" },
         ],
       },
     ],
@@ -141,8 +141,8 @@ export const productPages: PageContent[] = [
     path: "/product/blackbox",
     crumb: "Blackbox",
     meta: {
-      title: "Blackbox: a tamper-evident record of every schema change",
-      description: "Every change to a table, view, index, function or privilege recorded with who made it, human or agent, in an append-only hash chain with signed anchors kept off the machine.",
+      title: "Blackbox: tamper-evident schema change records",
+      description: "Every change to a table, view, index, function or privilege, recorded with who made it, person or agent, in an append-only hash chain.",
     },
     hero: {
       eyebrow: "Blackbox",
@@ -165,16 +165,16 @@ export const productPages: PageContent[] = [
       {
         kind: "split",
         eyebrow: "Tamper evidence",
-        title: "Tamper-evident, then insider-proof",
+        title: "Tamper-evident, then checkable from outside",
         body: [
           "The table is append-only and every row is hash-chained to the one before it, so an edited or deleted entry breaks the chain and fox blackbox verify finds it.",
-          "A database superuser could rewrite the rows and every hash after them. Anchors close that gap: every few minutes the engine signs a checkpoint of the chain with a key the database cannot read, and writes it outside the database. Copy them to an S3 bucket in Object Lock compliance mode and nobody can remove them, the bucket owner included.",
+          "A database superuser could rewrite the rows and every hash after them. Anchors close that gap: every ten minutes the engine signs a checkpoint of the chain with a key the database cannot read, and writes it outside the database. Copy them to an S3 bucket in Object Lock compliance mode and nobody can remove them, the bucket owner included.",
         ],
         bullets: [
           "Tamper-evident for free: the hash chain and fox blackbox verify are in every edition.",
-          "Insider-proof in Enterprise: signed anchors on a schedule, kept where your own admins cannot rewrite them.",
+          "Signed anchors on a schedule in Enterprise, kept where your own admins cannot rewrite them unseen.",
           "Checking anchors stays free in every edition, including the standalone fox-verify.",
-          "The recorded actor is the login, which a client cannot change. An application that shares one login between many people is recorded as that login.",
+          "The recorded actor is the login, which a client cannot change. An application that shares one login between many people can register with fox app register and say, per transaction, which of its users a change is for, signed with a key only it holds.",
         ],
         visual: "anchor",
         reverse: true,
@@ -210,9 +210,9 @@ export const productPages: PageContent[] = [
       },
       {
         kind: "steps",
-        eyebrow: "Change requests",
+        eyebrow: "Change requests · Enterprise",
         title: "Bring a branch’s changes back to main",
-        lede: "What is applied is the Blackbox’s own record of what ran on the branch, each statement still attributed to whoever wrote it. Schema only; no data is moved.",
+        lede: "What is applied is the Blackbox’s own record of what ran on the branch, each statement still attributed to whoever wrote it. Schema by default; with --include-data the branch’s data changes go too, and the request says so.",
         items: [
           { title: "Ask", body: "fox branch request dev --to main lists what dev has that main does not. Nothing is applied yet." },
           { title: "Review", body: "fox request show 3 prints the statements in the order they ran." },
@@ -242,8 +242,8 @@ export const productPages: PageContent[] = [
     path: "/product/guardrails",
     crumb: "Guardrails",
     meta: {
-      title: "Postgres guardrails: stop destructive SQL before it runs",
-      description: "FoxByte blocks DROP and TRUNCATE by policy, refuses agent DELETE and UPDATE without a WHERE, and caps the rows an agent may change per statement and per hour.",
+      title: "Postgres guardrails: stop destructive SQL",
+      description: "FoxByte blocks DROP TABLE, DROP SCHEMA and TRUNCATE, refuses an agent’s DELETE or UPDATE without a WHERE, and caps the rows an agent may change.",
     },
     hero: {
       eyebrow: "Guardrails",
@@ -379,8 +379,8 @@ export const productPages: PageContent[] = [
     path: "/product/time-travel",
     crumb: "Time travel & HA",
     meta: {
-      title: "Point-in-time restore, backups and failover for Postgres",
-      description: "Continuous WAL archival, automatic base backups, restore to any second in the archived window, S3 targets with Object Lock, a hot standby and a failover drill that reports what it cost.",
+      title: "Point-in-time restore and backups for Postgres",
+      description: "Continuous WAL archival, base backups, restore to any second in the archived window, S3 targets with Object Lock, a hot standby and failover drills.",
     },
     hero: {
       eyebrow: "Time travel & HA",
@@ -408,7 +408,7 @@ export const productPages: PageContent[] = [
           "By default the archive sits beside main, on the same disk. fox backup target set sends WAL, base backups and anchor copies to any S3-compatible bucket instead, and fox check warns until you do.",
           "Create the bucket with Object Lock and nothing written there can be changed or deleted before its retention ends, not even by whoever controls this machine.",
         ],
-        lines: ["$ fox backup target set s3://my-bucket/fox --region eu-west-1", "$ fox restore --to '2026-08-24 15:07:00+00'"],
+        lines: ["$ fox backup target set s3://my-bucket/fox --endpoint https://s3.eu-west-1.amazonaws.com --access-key AKIA… --region eu-west-1", "$ fox restore --to '2026-08-24 15:07:00+00'"],
         visual: "undo",
       },
       {
@@ -442,7 +442,7 @@ export const productPages: PageContent[] = [
     path: "/product/console",
     crumb: "Web console",
     meta: {
-      title: "FoxByte web console: SQL editor, table browser and the Blackbox",
+      title: "FoxByte web console: SQL editor and Blackbox",
       description: "A web console served by the engine: live dashboard, SQL console, table browser, Blackbox viewer, imports, realtime and API keys.",
     },
     hero: {
