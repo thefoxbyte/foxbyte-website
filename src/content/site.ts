@@ -1,3 +1,5 @@
+import { byRelease } from "./release";
+
 export const site = {
   name: "FoxByte",
   url:
@@ -24,6 +26,9 @@ export const productLinks = [
   { label: "Guardrails", href: "/product/guardrails", line: "Mistakes stop before they land", icon: "shield" },
   { label: "Time travel & HA", href: "/product/time-travel", line: "Rewind, back up, fail over", icon: "rewind" },
   { label: "Web console", href: "/product/console", line: "The whole database in one tab", icon: "import" },
+  { label: "Personal data", href: "/product/personal-data", line: byRelease("Find it and mask it · next release", "Find it and mask it"), icon: "box" },
+  { label: "Sign-in and access", href: "/product/access", line: byRelease("Passkeys and SSO · next release", "Passkeys, SSO and reviews"), icon: "shield" },
+  { label: "Audit and hardening", href: "/product/audit", line: byRelease("Who touched what · next release", "Who touched what"), icon: "pulse" },
 ] as const;
 
 export const navLinks = [
@@ -48,6 +53,9 @@ export const footerColumns = [
       { label: "Guardrails", href: "/product/guardrails" },
       { label: "Time travel & HA", href: "/product/time-travel" },
       { label: "Web console", href: "/product/console" },
+      { label: "Personal data", href: "/product/personal-data" },
+      { label: "Sign-in and access", href: "/product/access" },
+      { label: "Audit and hardening", href: "/product/audit" },
     ],
   },
   {

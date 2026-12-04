@@ -17,6 +17,9 @@ export type VisualKey =
   | "request"
   | "secure"
   | "track"
+  | "mask"
+  | "signin"
+  | "auditlog"
   | "console";
 
 export type Link = { label: string; href: string; primary?: boolean };
