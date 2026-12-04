@@ -1,3 +1,5 @@
+import { byRelease } from "./release";
+
 export type PostSection = {
   heading?: string;
   paragraphs?: string[];
@@ -64,7 +66,7 @@ export const posts: Post[] = [
         bullets: [
           "A database superuser can stop the event triggers, for one session with SET event_triggers = off or SET session_replication_role = replica, or for everyone by disabling them, and what they change meanwhile is not recorded. Anchors still prove the recorded history was not rewritten; they cannot show what was never written.",
           "Roles, role memberships, databases, tablespaces and settings live outside any one database, so event triggers never see them. Nor do they record dropping a trigger, a policy, a procedure, an aggregate or a foreign table.",
-          "The next release closes most of this: every five minutes a catalog scan compares the schema with what it saw last, and records what the triggers missed, and those global objects, with who made the change marked unknown.",
+          byRelease("The next release closes most of this: every five minutes a catalog scan compares the schema with what it saw last, and records what the triggers missed, and those global objects, with who made the change marked unknown.", "A catalog scan closes most of this: every five minutes it compares the schema with what it saw last, and records what the triggers missed, and those global objects, with who made the change marked unknown."),
           "Someone with root on the machine can read the disk and the anchor key there. For them, anchors kept elsewhere are the proof, and nothing on the machine itself can be.",
         ],
       },
@@ -141,7 +143,7 @@ export const posts: Post[] = [
   {
     slug: "agent-row-limit",
     title: "The agent row limit: why a row counter, and what it costs",
-    description: "We measured two ways to stop an AI agent’s runaway UPDATE or DELETE on a million-row table. One refuses it in 14.5 ms on a small test VM. Here is the data, including what it costs people. It ships in the next release.",
+    description: byRelease("We measured two ways to stop an AI agent’s runaway UPDATE or DELETE on a million-row table. One refuses it in 14.5 ms on a small test VM. Here is the data, including what it costs people. It ships in the next release.", "We measured two ways to stop an AI agent’s runaway UPDATE or DELETE on a million-row table. One refuses it in 14.5 ms on a small test VM. Here is the data, including what it costs people."),
     date: "2026-10-16",
     readingMinutes: 5,
     tags: ["Guardrails", "Benchmarks"],
@@ -219,7 +221,7 @@ export const posts: Post[] = [
         paragraphs: [
           "Anchors are only as safe as where they live. By default they are written read-only beside the install, which proves nothing against the person who runs that machine. Point them at a bucket with Object Lock in compliance mode, ideally in an account the database administrators do not control, and nobody can delete or overwrite them before the retention ends, the bucket’s owner included.",
         ],
-        code: ["$ fox blackbox anchor-target set s3://audit-anchors …   # next release", "$ fox blackbox anchor-key", "$ fox blackbox integrity"],
+        code: [byRelease("$ fox blackbox anchor-target set s3://audit-anchors …   # next release", "$ fox blackbox anchor-target set s3://audit-anchors …"), "$ fox blackbox anchor-key", "$ fox blackbox integrity"],
       },
       {
         heading: "The format is public",

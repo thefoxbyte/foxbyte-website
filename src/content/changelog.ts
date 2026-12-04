@@ -1,22 +1,91 @@
-export type Release = { version: string; date: string; title: string; items: string[] };
+import { nextRelease } from "./release";
+
+export type ReleaseGroup = { title: string; note?: string; items: string[] };
+
+export type Release = { version: string; date: string; title: string; unreleased?: boolean; items?: string[]; groups?: ReleaseGroup[] };
 
 export const releases: Release[] = [
   {
-    version: "Unreleased",
-    date: "On main",
-    title: "Guardrails by impact, a Blackbox that misses nothing it can see, and a better SQL workbench",
-    items: [
-      "Agent guardrails count rows changed, not WHERE clauses: a per-table limit on an agent’s UPDATE or DELETE, and a per-agent row budget over a time window (fox guardrail).",
-      "Blackbox anchors can be kept in an Object Lock bucket (fox blackbox anchor-target), and fox-verify reads them from there.",
-      "Copy results as TSV, CSV, Markdown, JSON or INSERTs, and stream a full result to CSV, JSON or Excel with fox export.",
-      "Per-person query history, never the results, with saved queries and suggestions as you type (fox history).",
-      "An object browser with each object’s CREATE script (fox schema), and a data grid to sort, filter and edit rows.",
-      "The Blackbox records what its event triggers miss: every five minutes a catalog scan writes changes made with the triggers stopped, and roles, memberships, databases and settings, which they never see (fox blackbox scan).",
-      "Row tracking: when each row of a tracked table was made and changed, and who changed it (fox track).",
-      "Personal-data discovery in Enterprise: scan a branch for where it holds personal data, JSON documents included, review findings from masked samples, and keep it current as new columns appear (fox pii).",
-      "An access review report in Enterprise: who can reach what, with which keys, and who has gone quiet (fox access review).",
-      "The console bundles its fonts, so opening it contacts no other site.",
-      "Fixes: a branch in use is no longer suspended, Realtime wakes a suspended branch and tells a client resuming from a point it cannot replay instead of silently skipping ahead, and a removed container takes its Docker volume with it.",
+    version: nextRelease.version || "Next release",
+    date: nextRelease.date || "Not released yet",
+    title: "Personal data, privacy law, sign-in and audit",
+    unreleased: !nextRelease.version,
+    groups: [
+      {
+        title: "Personal data and masking",
+        note: "Enterprise",
+        items: [
+          "Find where a branch holds personal data, in columns, JSON documents and free text. You review each finding from masked samples (fox pii).",
+          "A report of where Aadhaar numbers are exposed, in tables and in the logs.",
+          "Mask confirmed columns for the accounts you choose, and make branches that open only once their marked columns are masked (fox mask).",
+          "Let one account see real values on one branch, with every read audited.",
+        ],
+      },
+      {
+        title: "Help with the DPDP Act and the GDPR",
+        note: "Enterprise; reading and exporting the DPDP inventory is free",
+        items: [
+          "An inventory of what personal data each table holds, why, on what legal basis and for how long, with the gaps marked (fox dpdp inventory).",
+          "Erase one person’s data on main and on every branch, with evidence of what was done.",
+          "Retention periods acted on, with a notice to your webhook 48 hours before.",
+          "For the EU and UK GDPR: the Article 30 record, access and portability exports, correction, restriction, and a breach register with its deadlines.",
+        ],
+      },
+      {
+        title: "A vault for sensitive values",
+        note: "Enterprise",
+        items: [
+          "Keep Aadhaar numbers encrypted in a hardware security module, with reference keys in their place (fox vault). The built-in software token is for trying it out and does not meet UIDAI’s rules.",
+          "Access granted per account, with an hourly limit and an expiry, and a log that never holds a value.",
+          "Move existing numbers in by rehearsing on a branch first, then rotate keys while the vault keeps answering.",
+        ],
+      },
+      {
+        title: "Sign-in and access",
+        items: [
+          "Authenticator apps, passkeys and recovery codes in every edition. Admins must have one by default, and sensitive actions ask for a fresh code.",
+          "Single sign-on over OpenID Connect, groups that give access, domains that must use it, and hourly checks of your LDAP or Active Directory for people who have left (Enterprise).",
+          "An access review: who can reach what and who has gone quiet, approved or revoked line by line (Enterprise).",
+          "On a new install, only admins and the accounts they grant can change main. Everyone else can read it. Existing installs stay as they are until an admin switches.",
+        ],
+      },
+      {
+        title: "Audit and hardening",
+        items: [
+          "An audit log of changes to the schema, to roles and to the tables you mark, and of who read them if you ask for it. It can be forwarded to your SIEM (fox audit-log).",
+          "The Blackbox records what its event triggers miss: a catalog scan every five minutes, with who made the change marked unknown (fox blackbox scan).",
+          "Anchors can be kept in their own Object Lock bucket, and fox-verify reads them from there (fox blackbox anchor-target).",
+          "A report on how PostgreSQL and the install are set up, with the evidence and the fix for each check (fox hardening). Making the fixes for you is Enterprise.",
+        ],
+      },
+      {
+        title: "Agents and applications",
+        items: [
+          "Row limits for agents: at most 100 rows of a table per statement and 1,000 per hour, both adjustable (fox guardrail). An UPDATE or DELETE with no WHERE is still refused.",
+          "Applications get their own identity and can say which of their users a change was for (fox app register).",
+          "Row tracking: when each row of a tracked table was made and changed, by whom and for whom (fox track).",
+        ],
+      },
+      {
+        title: "Console and SQL",
+        items: [
+          "Sort, filter and edit rows, see each object’s CREATE script, and make tables, functions and triggers from a form.",
+          "Query history for each person, never the results, with saved queries and suggestions as you type (fox history).",
+          "Copy results as TSV, CSV, Markdown, JSON or INSERTs, and stream a full result to CSV, JSON or Excel (fox export).",
+          "Query plans, VACUUM and ANALYZE, and a page of open sessions where you can cancel a query.",
+          "The console brings its own fonts, so opening it contacts no other site.",
+        ],
+      },
+      {
+        title: "Backups, Realtime and running it",
+        items: [
+          "Backups to a newly set remote bucket are encrypted before they leave the machine.",
+          "Realtime can stream only the columns you name, and refuses confirmed personal data unless you allow it.",
+          "A warning wherever a branch hands on personal data that is not masked, and a limit on how many branches an account can own.",
+          "On a Mac, one command installs FoxByte and sets up its virtual machine.",
+          "Security and reliability fixes throughout, among them: a branch in use is no longer suspended, and Realtime tells a client it cannot replay from its position instead of skipping ahead.",
+        ],
+      },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import type { PageContent } from "./types";
+import { byRelease } from "./release";
 
 const install = { label: "Install FoxByte", href: "/download", primary: true };
 
@@ -56,7 +57,7 @@ export const auditLogPage: PageContent = {
       title: "Questions about auditing Postgres",
       items: [
         { q: "Does it slow Postgres down?", a: "A schema change writes one entry in the same transaction. People’s reads and data writes are not recorded, so they pay nothing; an agent’s UPDATE or DELETE adds one entry per statement." },
-        { q: "Can a superuser hide a change?", a: "A superuser can stop the event triggers that write the record. Signed anchors kept off the machine prove that recorded history was not rewritten, and the next release adds a scan that records changes the triggers missed." },
+        { q: "Can a superuser hide a change?", a: byRelease("A superuser can stop the event triggers that write the record. Signed anchors kept off the machine prove that recorded history was not rewritten, and the next release adds a scan that records changes the triggers missed.", "A superuser can stop the event triggers that write the record. Signed anchors kept off the machine prove that recorded history was not rewritten, and a scan every five minutes records changes the triggers missed.") },
         { q: "Is it free?", a: "Recording, verifying and the independent verifier are free in every edition. Writing signed anchors on a schedule is part of Enterprise." },
         { q: "Can I use it with my existing database?", a: "Bring the database over with fox import, from PostgreSQL, MySQL, MariaDB, MongoDB or files. Every schema change from then on is recorded." },
       ],

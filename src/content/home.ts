@@ -1,3 +1,5 @@
+import { byRelease } from "./release";
+
 export const heroScript = [
   { cmd: "fox branch create ai-sandbox", out: "✓ full copy of main · ready · main untouched", tone: "ok" },
   { cmd: "psql …/ai-sandbox -c \"ALTER TABLE users ADD plan text\"", out: "ALTER TABLE · recorded in the Blackbox", tone: "ok" },
@@ -55,7 +57,7 @@ export const storySteps = [
   {
     key: "04 · Protect",
     title: "Mistakes stop before they land",
-    body: "Dropping a table needs an admin. An agent’s DELETE or UPDATE without a WHERE is refused. In the next release, an agent that tries to change more than 100 rows is stopped at row 101, and nothing is lost.",
+    body: byRelease("Dropping a table needs an admin. An agent’s DELETE or UPDATE without a WHERE is refused. In the next release, an agent that tries to change more than 100 rows is stopped at row 101, and nothing is lost.", "Dropping a table needs an admin. An agent’s DELETE or UPDATE without a WHERE is refused. An agent that tries to change more than 100 rows is stopped at row 101, and nothing is lost."),
     enterprise: false,
   },
 ] as const;
@@ -119,7 +121,7 @@ export const faqs = [
   },
   {
     q: "Can AI agents damage my data?",
-    a: "They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused; in the next release, anything past 100 rows of a table is stopped too. An agent can propose changes, but only a person can approve them.",
+    a: byRelease("They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused; in the next release, anything past 100 rows of a table is stopped too. An agent can propose changes, but only a person can approve them.", "They work on their own copy, never on main. Destructive commands are blocked and deletes without a WHERE are refused, and anything past 100 rows of a table is stopped. An agent can propose changes, but only a person can approve them."),
   },
   {
     q: "Will using FoxByte make my app open source?",

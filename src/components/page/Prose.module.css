@@ -189,6 +189,23 @@
   color: var(--muted);
 }
 
+.group {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.group h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.group p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
 .notes li::marker {
   color: var(--coral);
 }
