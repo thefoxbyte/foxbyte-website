@@ -26,8 +26,11 @@ export const releases: Release[] = [
         items: [
           "An inventory of what personal data each table holds, why, on what legal basis and for how long, with the gaps marked (fox dpdp inventory).",
           "Erase one person’s data on main and on every branch, with evidence of what was done.",
-          "Retention periods acted on, with a notice to your webhook 48 hours before.",
-          "For the EU and UK GDPR: the Article 30 record, access and portability exports, correction, restriction, and a breach register with its deadlines.",
+          "Retention periods acted on, with a notice to your webhook 48 hours before that carries a message for the person.",
+          "A breach register with each law’s deadlines: under the DPDP Act, the Board and the people told without delay and the Board’s report within 72 hours; under the GDPR, the authority within 72 hours. Warnings in the console, in fox check and to your webhook.",
+          "Drafts of every notice a breach calls for under each law, filled from the register with the gaps marked. FoxByte sends none of them (fox privacy breach draft).",
+          "The DPDP Rules’ Rule 6 security safeguards checked clause by clause, with what you declare recorded, as evidence for an auditor (fox dpdp evidence).",
+          "For the EU and UK GDPR: the Article 30 record, access and portability exports, correction and restriction.",
         ],
       },
       {
