@@ -199,7 +199,7 @@ export const pricingPage: PageContent = {
         ["Finding personal data, and the Aadhaar exposure report", "—", "Yes"],
         ["Masking and masked branches", "—", "Yes"],
         ["The vault for Aadhaar numbers", "—", "Yes"],
-        ["Help with the DPDP Act and the GDPR: inventory, erasure and retention", "—", "Yes"],
+        ["Help with the DPDP Act and the GDPR: inventory, erasure, retention, a breach register and Rule 6 evidence", "—", "Yes"],
         ["Single sign-on and directory checks", "—", "Yes"],
         ["Access reviews", "—", "Yes"],
         ["Hardening fixes, and the audit log’s anchors and evidence export", "—", "Yes"],
@@ -740,6 +740,7 @@ export const regulatedPage: PageContent = {
         "Every person and agent logs in as their own Postgres role, so access and the record follow the individual.",
         "Personal-data discovery in Enterprise scans a branch for where it holds personal data, showing where and never the values.",
         "Enterprise also masks personal data for the accounts that don’t need real values, and keeps Aadhaar numbers out of your tables in a vault.",
+        "Enterprise keeps a breach register with each law’s deadlines and drafts the notices, and checks the DPDP Rules’ Rule 6 security safeguards clause by clause for an auditor.",
       ],
     },
     {

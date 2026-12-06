@@ -83,8 +83,18 @@ export const protectPages: PageContent[] = [
           { title: "Access and correction", body: "Hand a person their rows as JSON or CSV, or correct them, on main and every branch.", icon: "import" },
           { title: "Erasure", body: "An erasure request removes a person from main and every branch, and lists the branches to remake.", icon: "shield" },
           { title: "Restriction", body: "Hide a person’s rows from every SQL session, table owners included, until the restriction is lifted.", icon: "box" },
-          { title: "Retention", body: "Rows past the period you set are erased from the tables an admin arms, 48 hours after a signed notice to your webhook.", icon: "rewind" },
-          { title: "Records", body: "The DPDP inventory, the GDPR’s Article 30 record of processing and a breach register that tracks each law’s deadlines.", icon: "pulse" },
+          { title: "Retention", body: "Rows past the period you set are erased from the tables an admin arms, 48 hours after a signed notice to your webhook. The notice carries a message for you to pass on to the person.", icon: "rewind" },
+          { title: "Records", body: "The DPDP inventory and the GDPR’s Article 30 record of processing, with the gaps marked.", icon: "pulse" },
+        ],
+      },
+      {
+        kind: "grid",
+        eyebrow: "Breaches and safeguards · Enterprise",
+        title: "Know the deadlines, and show the safeguards",
+        items: [
+          { title: "A breach register", body: "Each law’s clock from the moment you know. Under the DPDP Act, the Board and each person told without delay, and the Board’s report within 72 hours; under the GDPR, the authority within 72 hours. The console, fox check and your webhook warn 24 hours before a deadline and when one passes.", icon: "pulse" },
+          { title: "Notice drafts", body: "A draft of each notice those laws ask for, filled from the register, with every missing item marked. FoxByte sends none of them; you check, complete and send each one.", icon: "import" },
+          { title: "Rule 6 evidence", body: "fox dpdp evidence goes through the DPDP Rules’ security safeguards clause by clause, from encryption and access control to logs and backups. It records what you declare and says what each check guards against.", icon: "shield" },
         ],
       },
       {
