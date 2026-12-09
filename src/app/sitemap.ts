@@ -4,8 +4,16 @@ import { legalDocs } from "@/content/legal";
 import { productPages } from "@/content/product";
 import { guidePages } from "@/content/guides";
 import { site } from "@/content/site";
+import { latestDate } from "@/lib/last-modified";
+import { pageLastModified } from "@/lib/page-dates";
 
-type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; lastModified?: string };
+type Entry = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; lastModified?: Date };
+
+function day(iso: string): Date | undefined {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return undefined;
+  const date = new Date(`${iso}T00:00:00.000Z`);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
 
 const core: Entry[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -28,17 +36,21 @@ const core: Entry[] = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const newestPost = latestDate(posts.map((post) => day(post.date)));
   const entries: Entry[] = [
-    ...core,
-    ...productPages.map((p) => ({ path: p.path, priority: 0.8, changeFrequency: "monthly" as const })),
-    ...guidePages.map((p) => ({ path: p.path, priority: 0.7, changeFrequency: "monthly" as const })),
-    ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6, changeFrequency: "yearly" as const, lastModified: p.date })),
-    ...legalDocs.map((d) => ({ path: `/legal/${d.slug}`, priority: 0.3, changeFrequency: "yearly" as const, lastModified: d.updated })),
+    ...core.map((entry) => ({
+      ...entry,
+      lastModified: pageLastModified(entry.path, entry.path === "/blog" ? newestPost : undefined),
+    })),
+    ...productPages.map((page) => ({ path: page.path, priority: 0.8, changeFrequency: "monthly" as const, lastModified: pageLastModified(page.path) })),
+    ...guidePages.map((page) => ({ path: page.path, priority: 0.7, changeFrequency: "monthly" as const, lastModified: pageLastModified(page.path) })),
+    ...posts.map((post) => ({ path: `/blog/${post.slug}`, priority: 0.6, changeFrequency: "yearly" as const, lastModified: day(post.date) })),
+    ...legalDocs.map((doc) => ({ path: `/legal/${doc.slug}`, priority: 0.3, changeFrequency: "yearly" as const, lastModified: day(doc.updated) })),
   ];
-  return entries.map((e) => ({
-    url: `${site.url}${e.path === "/" ? "" : e.path}`,
-    lastModified: e.lastModified ? new Date(e.lastModified) : new Date(),
-    changeFrequency: e.changeFrequency,
-    priority: e.priority,
+  return entries.map((entry) => ({
+    url: `${site.url}${entry.path === "/" ? "" : entry.path}`,
+    ...(entry.lastModified ? { lastModified: entry.lastModified } : {}),
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
   }));
 }
