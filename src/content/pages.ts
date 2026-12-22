@@ -9,8 +9,8 @@ export const aiAgentsPage: PageContent = {
   path: "/ai-agents",
   crumb: "AI agents",
   meta: {
-    title: "A Postgres database per AI agent, over MCP or HTTP",
-    description: "Give every AI agent its own copy of your PostgreSQL database over MCP or HTTP, with its changes recorded and its destructive SQL refused.",
+    title: "FoxMCP (fox mcp): MCP server for AI agents",
+    description: "FoxMCP (fox mcp) is FoxByte's MCP server for AI agents. Give each agent its own PostgreSQL copy over MCP or HTTP, with changes recorded.",
   },
   hero: {
     eyebrow: "AI agents",
@@ -406,8 +406,8 @@ export const docsPage: PageContent = {
   path: "/docs",
   crumb: "Docs",
   meta: {
-    title: "Documentation",
-    description: "Quickstart, connecting your app, MCP and agents, the Blackbox and anchors, backups and high availability, policy errors, Postgres versions and Windows setup.",
+    title: "Docs: install, quickstart and MCP",
+    description: "FoxByte docs: install on macOS, Linux or Windows, follow the quickstart, connect your app, and set up fox mcp for AI agents.",
   },
   hero: {
     eyebrow: "Docs",

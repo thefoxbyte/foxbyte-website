@@ -4,10 +4,10 @@ export const site = {
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-  title: "FoxByte: every Postgres schema change, on the record",
+  title: "FoxByte: self-hosted PostgreSQL 18 with branches",
   shortTitle: "FoxByte",
   description:
-    "FoxByte is PostgreSQL on your own servers: a Blackbox that records every schema change, instant copies for people and AI, and a live feed of every row.",
+    "FoxByte is self-hosted PostgreSQL 18 with instant copy-on-write branches. Free open-source Standard edition (AGPL-3.0).",
   tagline: "Every schema change, on the record.",
   github: "https://github.com/thefoxbyte/foxbyte",
   x: "https://x.com/getfoxbyte",

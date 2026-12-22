@@ -6,6 +6,7 @@ import { AnimatePresence, useSpring } from "motion/react";
 import * as m from "motion/react-m";
 import { botPackets, tourStops, type BotMood } from "@/content/home";
 import { site } from "@/content/site";
+import { trackInstallCommandCopy } from "@/lib/analytics";
 import { copyText, scrollToId } from "@/lib/scroll";
 import { BotFace } from "./BotFace";
 import styles from "./FoxBot.module.css";
@@ -185,6 +186,7 @@ export function FoxBot() {
 
   const copy = async () => {
     await copyText(navigator.userAgent.toLowerCase().includes("win") ? site.installWindows : site.install);
+    trackInstallCommandCopy("foxbot");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

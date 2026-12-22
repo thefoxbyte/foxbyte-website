@@ -60,6 +60,34 @@ export function trackPage(path: string) {
   window.gtag?.("config", GA_MEASUREMENT_ID, { page_path: path, page_title: document.title });
 }
 
+export function trackEvent(name: string, params?: Record<string, unknown>) {
+  if (typeof window === "undefined") return;
+  if (readConsent() !== "granted") return;
+  try {
+    allowCollection(true);
+    if (!window.gtag) start();
+    window.gtag?.("event", name, params);
+  } catch {}
+}
+
+export function trackInstallCommandCopy(source: string) {
+  trackEvent("install_command_copy", { source });
+}
+
+export function trackGithubClick(url: string) {
+  trackEvent("github_click", { link_url: url, outbound: true });
+}
+
+let lastQuickstartAt = 0;
+
+export function trackQuickstartStart() {
+  if (readConsent() !== "granted") return;
+  const now = Date.now();
+  if (now - lastQuickstartAt < 2500) return;
+  lastQuickstartAt = now;
+  trackEvent("quickstart_start");
+}
+
 export function stopAnalytics() {
   allowCollection(false);
   const parts = location.hostname.split(".");

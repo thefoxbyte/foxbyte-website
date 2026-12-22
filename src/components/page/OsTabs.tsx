@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { site } from "@/content/site";
+import { trackInstallCommandCopy } from "@/lib/analytics";
 import { copyText } from "@/lib/scroll";
 import styles from "./OsTabs.module.css";
 
@@ -53,6 +54,7 @@ export function OsTabs() {
 
   const copy = async () => {
     await copyText(current.lines.join("\n"), preRef.current);
+    trackInstallCommandCopy("os_tabs");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1500);
   };

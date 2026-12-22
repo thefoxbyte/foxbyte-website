@@ -10,6 +10,7 @@ import { Intro } from "@/components/layout/Intro";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
 import { LazyFoxBot } from "@/components/foxbot/LazyFoxBot";
+import { AnalyticsEvents } from "@/components/analytics/AnalyticsEvents";
 import { ConsentBanner } from "@/components/analytics/ConsentBanner";
 import { PageView } from "@/components/analytics/PageView";
 
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Footer />
           <LazyFoxBot />
+          <AnalyticsEvents />
           <Suspense fallback={null}>
             <PageView />
           </Suspense>
