@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { site } from "@/content/site";
+import { trackInstallCommandCopy } from "@/lib/analytics";
 import { copyText } from "@/lib/scroll";
 import styles from "./InstallCommand.module.css";
 
@@ -29,6 +30,7 @@ export function InstallCommand({ onBand = false }: { onBand?: boolean }) {
 
   const copy = async () => {
     await copyText(current.command, codeRef.current);
+    trackInstallCommandCopy("install_command");
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };

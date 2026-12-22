@@ -2,13 +2,15 @@ import { Blocks } from "@/components/page/Blocks";
 import { CtaBand } from "@/components/page/CtaBand";
 import { OsTabs } from "@/components/page/OsTabs";
 import { PageHero } from "@/components/page/PageHero";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { Arrow } from "@/components/ui/icons";
 import type { Block } from "@/content/types";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Install FoxByte on macOS, Linux or Windows",
-  description: "Install PostgreSQL 18 with branching, the Blackbox and a web console on your own machine, from the terminal, in a few minutes.",
+  title: "Install FoxByte: PostgreSQL 18 in minutes",
+  description: "Install FoxByte on macOS, Linux or Windows. One command brings up PostgreSQL 18, branching, the Blackbox and the console.",
   path: "/download",
 });
 
@@ -87,15 +89,21 @@ export default function DownloadPage() {
         trail={[{ label: "Download", href: "/download" }]}
       />
       <section className="sec" style={{ paddingTop: 0 }}>
-        <div className="wrap">
+        <div className="wrap" style={{ display: "grid", gap: 22, justifyItems: "start" }}>
           <OsTabs />
+          <Magnetic className="btn primary" href="/docs/quickstart">
+            Read the quickstart
+            <Arrow />
+          </Magnetic>
         </div>
       </section>
       <Blocks blocks={blocks} />
       <CtaBand
         title="Need a hand getting started?"
         lede="The quickstart walks through connecting your app, making keys and your first branch."
+        docs={{ label: "Read the quickstart", href: "/docs/quickstart" }}
         related={[
+          { label: "Quickstart", href: "/docs/quickstart" },
           { label: "Docs", href: "/docs" },
           { label: "Pricing", href: "/pricing" },
           { label: "Security", href: "/security" },

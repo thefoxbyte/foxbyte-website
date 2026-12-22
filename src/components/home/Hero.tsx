@@ -89,6 +89,10 @@ export function Hero() {
           </div>
           <div className={`${styles.installRow} ${styles.rise}`} style={{ "--d": ".75s" } as CSSProperties}>
             <InstallCommand />
+            <Magnetic className={`btn ghost ${styles.quickstart}`} href="/docs/quickstart">
+              Read the quickstart
+              <Arrow />
+            </Magnetic>
             <div className={styles.oses}>
               <span>macOS</span>
               <span>Linux</span>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { stopAnalytics, trackPage } from "@/lib/analytics";
+import { stopAnalytics, trackPage, trackQuickstartStart } from "@/lib/analytics";
 import { useConsent } from "./useConsent";
 
 export function PageView() {
@@ -21,7 +21,8 @@ export function PageView() {
     if (seen.current === pagePath) return;
     seen.current = pagePath;
     trackPage(pagePath);
-  }, [consent, pagePath]);
+    if (pathname === "/docs/quickstart") trackQuickstartStart();
+  }, [consent, pagePath, pathname]);
 
   return null;
 }
