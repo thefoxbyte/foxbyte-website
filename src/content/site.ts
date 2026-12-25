@@ -75,8 +75,11 @@ export const footerColumns = [
       { label: "Docs", href: "/docs" },
       { label: "Support and versions", href: "/docs/support" },
       { label: "Changelog", href: "/changelog" },
+      { label: "Changelog RSS", href: "/changelog/rss.xml" },
       { label: "Blog", href: "/blog" },
+      { label: "Blog RSS", href: "/blog/rss.xml" },
       { label: "GitHub", href: repo },
+      { label: "GitHub releases", href: `${repo}/releases` },
     ],
   },
   {
@@ -84,6 +87,7 @@ export const footerColumns = [
     links: [
       { label: "Postgres audit log", href: "/postgres-audit-log" },
       { label: "Postgres branching", href: "/postgres-branching" },
+      { label: "Blackbox auditor", href: "/blackbox-auditor" },
     ],
   },
   {

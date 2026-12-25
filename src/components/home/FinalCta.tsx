@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useScroll, useTransform } from "motion/react";
 import * as m from "motion/react-m";
+import { demoCta } from "@/content/contact";
 import { site } from "@/content/site";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { InstallCommand } from "@/components/ui/InstallCommand";
@@ -51,6 +52,9 @@ export function FinalCta() {
           <Magnetic className="btn primary" href="/docs/quickstart">
             Read the quickstart
             <Arrow />
+          </Magnetic>
+          <Magnetic className="btn onBand" href={demoCta.href}>
+            {demoCta.label}
           </Magnetic>
           <Magnetic className="btn onBand" href={site.github} external>
             Star on GitHub

@@ -20,7 +20,12 @@ export default function BlogPage() {
   return (
     <>
       <PageHero
-        hero={{ eyebrow: "Blog", title: "Engineering notes", lede: "How FoxByte is built and why, with the numbers behind each decision." }}
+        hero={{
+          eyebrow: "Blog",
+          title: "Engineering notes",
+          lede: "How FoxByte is built and why, with the numbers behind each decision.",
+          ctas: [{ label: "Blog RSS", href: "/blog/rss.xml" }],
+        }}
         trail={[{ label: "Blog", href: "/blog" }]}
       />
       <section className="sec" style={{ paddingTop: 0 }}>

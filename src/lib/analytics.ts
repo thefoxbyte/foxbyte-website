@@ -78,6 +78,10 @@ export function trackGithubClick(url: string) {
   trackEvent("github_click", { link_url: url, outbound: true });
 }
 
+export function trackGenerateLead(topic: string) {
+  trackEvent("generate_lead", { topic });
+}
+
 let lastQuickstartAt = 0;
 
 export function trackQuickstartStart() {

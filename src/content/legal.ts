@@ -46,7 +46,7 @@ export const legalDocs: LegalDoc[] = [
     slug: "privacy",
     title: "Website privacy",
     description: "What this website stores in your browser and what it sends anywhere: page views and a few actions to Google Analytics if you agree, and a few preferences that stay on your device.",
-    updated: "2026-12-04",
+    updated: "2026-12-25",
     sections: [
       {
         paragraphs: ["This page covers the FoxByte website only. FoxByte the database runs on your own machines and does not send your data to us; how it protects your data is on the data privacy page at /privacy."],
@@ -54,7 +54,7 @@ export const legalDocs: LegalDoc[] = [
       {
         heading: "Analytics",
         paragraphs: [
-          "The website counts page views with Google Analytics 4, only if you agree. Until you choose Accept, nothing is loaded from Google and no analytics cookie is set. If you accept, the pages you view are sent to Google, along with a few actions such as copying the install command, opening the quickstart, or following a GitHub link. Google sets cookies whose names start with _ga so it can tell a return visit from a new one.",
+          "The website counts page views with Google Analytics 4, only if you agree. Until you choose Accept, nothing is loaded from Google and no analytics cookie is set. If you accept, the pages you view are sent to Google, along with a few actions such as copying the install command, opening the quickstart, following a GitHub link, or sending the contact form. Google sets cookies whose names start with _ga so it can tell a return visit from a new one.",
           "You can change your mind at any time with Cookie choices at the bottom of every page. That stops the counting and deletes those cookies.",
           "There is no advertising. Fonts and images are served from this site.",
         ],

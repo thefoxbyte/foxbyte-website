@@ -1,8 +1,8 @@
 "use client";
 
 import * as m from "motion/react-m";
+import { evaluationCta } from "@/content/contact";
 import { editions } from "@/content/home";
-import { site } from "@/content/site";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { Arrow, Check } from "@/components/ui/icons";
 import styles from "./Editions.module.css";
@@ -62,8 +62,8 @@ export function Editions() {
                 <Item key={x} text={x} color="#ee6c4d" i={i} />
               ))}
             </ul>
-            <Magnetic className="btn primary" href={site.contact}>
-              Contact sales
+            <Magnetic className="btn primary" href={evaluationCta.href}>
+              {evaluationCta.label}
               <Arrow />
             </Magnetic>
             <p className={styles.note}>Upgrade in place with one command. Your data, accounts and keys stay put.</p>

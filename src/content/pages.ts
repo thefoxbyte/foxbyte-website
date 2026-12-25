@@ -1,4 +1,5 @@
 import type { PageContent } from "./types";
+import { evaluationCta } from "./contact";
 import { site } from "./site";
 
 const repo = "https://github.com/thefoxbyte/foxbyte";
@@ -16,7 +17,7 @@ export const aiAgentsPage: PageContent = {
     eyebrow: "AI agents",
     title: "Give every agent its own database. Keep main untouched.",
     lede: "Each agent gets an isolated copy of your database in seconds and a key that opens only that copy. It runs real SQL there, not on main, and leaves behind a record of everything it changed. When you like what it built, a person approves it.",
-    ctas: [install, { label: "MCP setup guide", href: `${repo}/blob/main/docs/mcp.md` }],
+    ctas: [install, { label: "MCP setup guide", href: `${repo}/blob/main/docs/mcp.md` }, evaluationCta],
     visual: "agentCode",
   },
   blocks: [
@@ -75,7 +76,7 @@ export const aiAgentsPage: PageContent = {
     { label: "Blackbox", href: "/product/blackbox" },
     { label: "Branching", href: "/product/branching" },
   ],
-  cta: { title: "Hand your agent its first database.", lede: "Install FoxByte, point your MCP client at fox mcp, and let create_branch hand the agent its own copy." },
+  cta: { title: "Hand your agent its first database.", lede: "Install FoxByte, point your MCP client at fox mcp, and let create_branch hand the agent its own copy.", talk: evaluationCta },
 };
 
 export const useCasesPage: PageContent = {
@@ -169,7 +170,7 @@ export const pricingPage: PageContent = {
     eyebrow: "Pricing",
     title: "Safety is free. Governance is Enterprise.",
     lede: "Two editions built from one codebase. The command is fox either way, and moving between them never touches your data.",
-    ctas: [install, { label: "Talk to us", href: "/contact?topic=enterprise#contact-form" }],
+    ctas: [install, evaluationCta],
   },
   blocks: [
     {
@@ -239,7 +240,7 @@ export const pricingPage: PageContent = {
     { label: "Licence", href: "/legal/licence" },
     { label: "Contact", href: "/contact" },
   ],
-  cta: { title: "Start free. Upgrade when you need it.", lede: "Standard has everything you need to branch, record and protect." },
+  cta: { title: "Start free. Upgrade when you need it.", lede: "Standard has everything you need to branch, record and protect.", talk: evaluationCta },
 };
 
 export const securityPage: PageContent = {
@@ -432,6 +433,7 @@ export const docsPage: PageContent = {
         { title: "Connect your app", body: "One connection string for every driver and ORM.", icon: "db", href: `${repo}#branch-a-database-in-seconds` },
         { title: "MCP and agents", body: "Point an MCP client at fox mcp, and the full tool reference.", icon: "branch", href: `${repo}/blob/main/docs/mcp.md` },
         { title: "Blackbox anchors", body: "The anchor file format, and how to verify a ledger independently.", icon: "box", href: `${repo}/blob/main/docs/ledger-anchor-format.md` },
+        { title: "Blackbox auditor", body: "What a reviewer can verify from the hash chain, the anchors and fox-verify.", icon: "box", href: "/blackbox-auditor" },
         { title: "Policy errors", body: "What each refusal means and how to resolve it.", icon: "shield", href: `${repo}/blob/main/docs/policy-errors.md` },
         { title: "Windows setup", body: "Prerequisites and troubleshooting for WSL2.", icon: "pulse", href: `${repo}/blob/main/docs/windows-setup.md` },
       ],
@@ -569,7 +571,7 @@ export const dataPrivacyPage: PageContent = {
     eyebrow: "Data privacy",
     title: "Your data stays on machines you control",
     lede: "FoxByte runs on your own laptop or servers. It has no telemetry, we never see your data, and nothing leaves the machine unless you send it somewhere. Here is exactly how that works, including the few connections it does make.",
-    ctas: [{ label: "Security defaults", href: "/security", primary: true }, { label: "Website privacy", href: "/legal/privacy" }],
+    ctas: [{ label: "Security defaults", href: "/security", primary: true }, { label: "Website privacy", href: "/legal/privacy" }, evaluationCta],
     visual: "secure",
   },
   blocks: [
@@ -681,7 +683,7 @@ export const dataPrivacyPage: PageContent = {
     { label: "Website privacy", href: "/legal/privacy" },
     { label: "Blackbox", href: "/product/blackbox" },
   ],
-  cta: { title: "Run it where your data already lives.", lede: "Install FoxByte on your own machine. Nothing about your data goes anywhere else.", docs: { label: "Security defaults", href: "/security" } },
+  cta: { title: "Run it where your data already lives.", lede: "Install FoxByte on your own machine. Nothing about your data goes anywhere else.", docs: { label: "Security defaults", href: "/security" }, talk: evaluationCta },
 };
 
 export const regulatedPage: PageContent = {
@@ -696,7 +698,7 @@ export const regulatedPage: PageContent = {
     eyebrow: "Regulated teams",
     title: "Evidence your auditors can check for themselves",
     lede: "Banks, insurers, health and public-sector teams have to show who changed a database, who approved it, and that the record was not edited afterwards. FoxByte keeps that evidence beside the data, on machines you control. It helps you meet your obligations; meeting them is still your process.",
-    ctas: [{ label: "Talk to us", href: "/contact?topic=enterprise#contact-form", primary: true }, { label: "Security", href: "/security" }],
+    ctas: [{ ...evaluationCta, primary: true }, { label: "Security", href: "/security" }],
     visual: "request",
   },
   blocks: [
@@ -770,7 +772,7 @@ export const regulatedPage: PageContent = {
     { label: "Personal data", href: "/product/personal-data" },
     { label: "Audit and hardening", href: "/product/audit" },
   ],
-  cta: { title: "Tell us what your auditors ask for.", lede: "We will show you where FoxByte keeps the answer, and say plainly where it does not." },
+  cta: { title: "Tell us what your auditors ask for.", lede: "We will show you where FoxByte keeps the answer, and say plainly where it does not.", talk: evaluationCta },
 };
 
 export const supportPage: PageContent = {

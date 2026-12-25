@@ -1,12 +1,13 @@
 import type { Link, PageContent } from "./types";
 
-const talk: Link = { label: "Talk to us", href: "/contact?topic=enterprise#contact-form" };
+const talk: Link = { label: "Request an Enterprise evaluation", href: "/contact?topic=enterprise#contact-form" };
 
 const ctas: Link[] = [{ label: "Install FoxByte", href: "/download", primary: true }, talk];
 
 const cta = {
   title: "Start with the database you have.",
   lede: "Install FoxByte on your own machine and import a copy of the Postgres you already run.",
+  talk,
 };
 
 export const protectPages: PageContent[] = [

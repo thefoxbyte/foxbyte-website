@@ -137,7 +137,7 @@ export const productPages: PageContent[] = [
   },
   {
     slug: "blackbox",
-  cta: { title: "Put your schema on the record.", lede: "Every schema change is recorded from the moment you install. Verifying it is free, forever.", docs: { label: "Anchor format", href: "https://github.com/thefoxbyte/foxbyte/blob/main/docs/ledger-anchor-format.md" } },
+  cta: { title: "Put your schema on the record.", lede: "Every schema change is recorded from the moment you install. Verifying it is free, forever.", docs: { label: "Anchor format", href: "https://github.com/thefoxbyte/foxbyte/blob/main/docs/ledger-anchor-format.md" }, talk: { label: "Request an Enterprise evaluation", href: "/contact?topic=enterprise#contact-form" } },
     path: "/product/blackbox",
     crumb: "Blackbox",
     meta: {
@@ -231,6 +231,7 @@ export const productPages: PageContent[] = [
       },
     ],
     related: [
+      { label: "Blackbox auditor", href: "/blackbox-auditor" },
       { label: "Guardrails", href: "/product/guardrails" },
       { label: "Security", href: "/security" },
       { label: "Pricing", href: "/pricing" },
@@ -315,7 +316,7 @@ export const productPages: PageContent[] = [
       tag: "Enterprise",
       title: "Every row change, live, on your servers",
       lede: "Subscribe to inserts, updates and deletes the moment they commit, straight from your own database. No third-party cloud in the middle.",
-      ctas: [{ label: "Talk to us", href: "/contact?topic=enterprise#contact-form", primary: true }, { label: "Compare editions", href: "/pricing" }],
+      ctas: [{ label: "Request an Enterprise evaluation", href: "/contact?topic=enterprise#contact-form", primary: true }, { label: "Compare editions", href: "/pricing" }],
       visual: "realtime",
     },
     blocks: [

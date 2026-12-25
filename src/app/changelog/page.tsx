@@ -6,11 +6,13 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "@/components/page/Prose.module.css";
 
-export const metadata = pageMetadata({
+const base = pageMetadata({
   title: "Changelog",
   description: "Every FoxByte release, from the first branch to multi-machine high availability, in plain English.",
   path: "/changelog",
 });
+
+export const metadata = { ...base, alternates: { ...base.alternates, types: { "application/rss+xml": "/changelog/rss.xml" } } };
 
 export default function ChangelogPage() {
   return (
@@ -20,7 +22,11 @@ export default function ChangelogPage() {
           eyebrow: "Changelog",
           title: "What shipped, and when",
           lede: "User-visible changes in every release. Run fox update to get the latest; it checks the release signature before installing anything.",
-          ctas: [{ label: "All releases on GitHub", href: `${site.github}/releases`, primary: true }],
+          ctas: [
+            { label: "All releases on GitHub", href: `${site.github}/releases`, primary: true },
+            { label: "Watch releases", href: `${site.github}/releases.atom` },
+            { label: "Changelog RSS", href: "/changelog/rss.xml" },
+          ],
         }}
         trail={[{ label: "Changelog", href: "/changelog" }]}
       />

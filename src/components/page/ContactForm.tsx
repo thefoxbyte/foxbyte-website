@@ -6,6 +6,7 @@ import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { Arrow } from "@/components/ui/icons";
 import { contactTopics } from "@/content/contact";
+import { trackGenerateLead } from "@/lib/analytics";
 import { Turnstile } from "./Turnstile";
 import styles from "./ContactForm.module.css";
 
@@ -51,6 +52,7 @@ export function ContactForm({ initialTopic, focus = false }: { initialTopic?: st
         setStatus("sent");
         form.reset();
         setTopic(current.label);
+        trackGenerateLead(current.slug);
       } else {
         const reason = (await res.json().catch(() => ({}))) as { error?: string };
         setStatus(res.status === 503 ? "unavailable" : reason.error === "challenge" ? "challenge" : "error");
@@ -98,7 +100,7 @@ export function ContactForm({ initialTopic, focus = false }: { initialTopic?: st
       {turnstileSiteKey && <Turnstile key={attempt} siteKey={turnstileSiteKey} />}
       <div className={styles.actions}>
         <button type="submit" className="btn primary" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send message"}
+          {status === "sending" ? "Sending…" : current.slug === "enterprise" ? "Request evaluation" : "Send message"}
           <Arrow />
         </button>
         <AnimatePresence mode="wait">

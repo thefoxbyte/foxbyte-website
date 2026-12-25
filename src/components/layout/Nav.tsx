@@ -1,6 +1,6 @@
 "use client";
 
-import { contactHref } from "@/content/contact";
+import { demoCta } from "@/content/contact";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -150,8 +150,8 @@ export function Nav() {
             GitHub
           </a>
           <ThemeToggle />
-          <Link href={contactHref("enterprise")} className={`btn ghost sm ${styles.sales}`}>
-            Contact sales
+          <Link href={demoCta.href} className={`btn ghost sm ${styles.sales}`}>
+            {demoCta.label}
           </Link>
           <Magnetic className={`btn primary sm ${styles.install}`} href="/download">
             Install
@@ -184,8 +184,8 @@ export function Nav() {
                   </Link>
                 </m.div>
               ))}
-              <Link href={contactHref("enterprise")} className={styles.sheetLink}>
-                Contact sales
+              <Link href={demoCta.href} className={styles.sheetLink}>
+                {demoCta.label}
               </Link>
               <Link href="/download" className={`btn primary ${styles.sheetCta}`}>
                 Install FoxByte
