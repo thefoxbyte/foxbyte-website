@@ -27,7 +27,12 @@ Open http://localhost:3000.
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URLs, sitemap, Open Graph, structured data | `http://localhost:3000` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 measurement ID, loaded only after a visitor accepts analytics cookies | `G-H04LTBMWKY` |
-| `CONTACT_WEBHOOK_URL` | Where `/api/contact` forwards contact-form messages as JSON (Slack, Zapier, a CRM) | not set: the form says it is not connected and points to GitHub Discussions |
+| `RESEND_API_KEY` | Sends contact-form messages through Resend to `CONTACT_TO` | not set: `/api/contact` tries `CONTACT_WEBHOOK_URL` |
+| `CONTACT_TO` | Inbox that receives contact-form messages | `info@thefoxbyte.com` |
+| `CONTACT_FROM` | From address for those messages | `FoxByte <hello@contact.thefoxbyte.com>` |
+| `CONTACT_WEBHOOK_URL` | Used when `RESEND_API_KEY` is unset: forwards contact-form messages as JSON | not set, and no Resend key: the form says it is not connected and points to email |
+| `TURNSTILE_SECRET_KEY` | Server check for the contact form | not set: the challenge is skipped |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Browser widget for that check | not set: the widget is hidden |
 
 ## Layout
 

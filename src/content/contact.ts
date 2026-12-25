@@ -12,6 +12,10 @@ export const contactTopics: ContactTopic[] = [
 
 export const contactHref = (topic: string) => `/contact?topic=${topic}#contact-form`;
 
+export const evaluationHref = contactHref("enterprise");
+export const evaluationCta = { label: "Request an Enterprise evaluation", href: evaluationHref };
+export const demoCta = { label: "Book a demo", href: evaluationHref };
+
 const issueBody = [
   "**What you ran**",
   "",

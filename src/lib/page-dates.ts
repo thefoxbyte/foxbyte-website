@@ -70,6 +70,7 @@ const pageHistory: Record<string, PageHistory> = {
   "/product/audit": protect("audit", undefined, "2026-12-04T13:26:25.000Z"),
   "/postgres-audit-log": { lines: [symbol("src/content/guides.ts", "auditLogPage")], paths: [route("/postgres-audit-log")], updated: "2026-12-04T15:10:13.000Z" },
   "/postgres-branching": { lines: [symbol("src/content/guides.ts", "branchingGuidePage")], paths: [route("/postgres-branching")], updated: "2026-12-04T15:10:13.000Z" },
+  "/blackbox-auditor": { lines: [symbol("src/content/guides.ts", "blackboxAuditorPage")], paths: [route("/blackbox-auditor")], updated: "2026-12-25T00:00:00.000Z" },
 };
 
 function recordedDate(path: string): Date | undefined {

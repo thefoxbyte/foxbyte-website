@@ -82,7 +82,7 @@ export const posts: Post[] = [
             ["Can we have all of it?", "Every entry as JSON lines (Enterprise)", "fox blackbox export"],
           ],
         },
-        paragraphs: ["The Blackbox page sets out the full scope, entry by entry, and the regulated teams page maps it to what auditors ask."],
+        paragraphs: ["The Blackbox page sets out the full scope, entry by entry. What a reviewer can check is on /blackbox-auditor, and the regulated teams page maps it to what auditors ask."],
       },
     ],
   },

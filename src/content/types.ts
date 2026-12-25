@@ -48,5 +48,5 @@ export type PageContent = {
   hero: Hero;
   blocks: Block[];
   related?: Link[];
-  cta?: { title: string; lede: string; docs?: Link };
+  cta?: { title: string; lede: string; docs?: Link; talk?: Link };
 };

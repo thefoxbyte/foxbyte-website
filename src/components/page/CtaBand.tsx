@@ -5,9 +5,9 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { Arrow } from "@/components/ui/icons";
 import styles from "./Page.module.css";
 
-type CtaBandProps = { title: string; lede: string; related?: LinkItem[]; docs?: LinkItem };
+type CtaBandProps = { title: string; lede: string; related?: LinkItem[]; docs?: LinkItem; talk?: LinkItem };
 
-export function CtaBand({ title, lede, related, docs = { label: "Read the docs", href: "/docs" } }: CtaBandProps) {
+export function CtaBand({ title, lede, related, docs = { label: "Read the docs", href: "/docs" }, talk }: CtaBandProps) {
   return (
     <section className={styles.band}>
       <div className={`wrap ${styles.bandIn}`}>
@@ -22,6 +22,11 @@ export function CtaBand({ title, lede, related, docs = { label: "Read the docs",
           <Magnetic className="btn onBand" href={docs.href} external={docs.href.startsWith("http")}>
             {docs.label}
           </Magnetic>
+          {talk && (
+            <Magnetic className="btn onBand" href={talk.href} external={talk.href.startsWith("http")}>
+              {talk.label}
+            </Magnetic>
+          )}
         </div>
         {related && related.length > 0 && (
           <nav className={styles.related} aria-label="Related pages">
